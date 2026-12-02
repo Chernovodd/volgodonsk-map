@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Иллюстрация: театральная сцена">
+  <defs>
+    <linearGradient id="tbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe6e9"/>
+      <stop offset=".6" stop-color="#f6d3d8"/>
+      <stop offset="1" stop-color="#eec0c9"/>
+    </linearGradient>
+    <linearGradient id="tcurt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d98b9b"/>
+      <stop offset="1" stop-color="#b96a7f"/>
+    </linearGradient>
+    <radialGradient id="tspot" cx=".5" cy="0" r=".9">
+      <stop offset="0" stop-color="#fff6e2" stop-opacity=".95"/>
+      <stop offset=".7" stop-color="#fff1dd" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff1dd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#tbg)"/>
+  <ellipse cx="600" cy="330" rx="360" ry="520" fill="url(#tspot)"/>
+
+  <g>
+    <path d="M0 0h360c-26 150-30 320-14 520 8 100 4 210-20 380H0Z" fill="url(#tcurt)"/>
+    <path d="M1200 0H840c26 150 30 320 14 520-8 100-4 210 20 380h326Z" fill="url(#tcurt)"/>
+    <g stroke="#b06074" stroke-width="6" opacity=".35">
+      <path d="M70 0c-10 160-4 340 10 500 12 140 8 270-8 400"/>
+      <path d="M170 0c-8 160-4 340 6 500 10 140 8 270-6 400"/>
+      <path d="M270 0c-6 160-2 340 2 500 6 140 6 270-2 400"/>
+      <path d="M1130 0c10 160 4 340-10 500-12 140-8 270 8 400"/>
+      <path d="M1030 0c8 160 4 340-6 500-10 140-8 270 6 400"/>
+      <path d="M930 0c6 160 2 340-2 500-6 140-6 270 2 400"/>
+    </g>
+    <path d="M0 0h1200v86c-300 46-900 46-1200 0Z" fill="#a95d72"/>
+    <path d="M0 46c300 52 900 52 1200 0v40c-300 52-900 52-1200 0Z" fill="#c9798d"/>
+  </g>
+
+  <rect x="0" y="742" width="1200" height="158" fill="#c98e93"/>
+  <rect x="0" y="742" width="1200" height="20" fill="#e0a9ab"/>
+
+  <g>
+    <ellipse cx="600" cy="742" rx="250" ry="34" fill="#b77d84" opacity=".5"/>
+    <path d="M470 742V430c0-72 58-130 130-130s130 58 130 130v312Z" fill="#f6ddc4"/>
+    <path d="M512 742V444c0-48 40-88 88-88s88 40 88 88v298Z" fill="#fbead8"/>
+    <g fill="#cf8a87">
+      <circle cx="600" cy="330" r="18"/>
+      <path d="M600 348v52M574 372h52M600 400v64"/>
+      <path d="M566 464h68"/>
+    </g>
+  </g>
+
+  <g transform="translate(292 470)">
+    <path d="M0 0c64-30 126-18 150 34 18 38 8 84-26 118-42 42-104 40-136-6C-38 106-40 26 0 0Z" fill="#fbe7d4" stroke="#d79a94" stroke-width="5"/>
+    <path d="M-34 44c-30-24-54-8-46 22 6 24 26 40 48 44" fill="#f4c9b8" stroke="#d79a94" stroke-width="5"/>
+    <path d="M32 74c22 10 36 28 26 46-10 16-34 14-46-6" fill="#f6d5c4" stroke="#d79a94" stroke-width="5"/>
+    <path d="M30 22c-12 18-8 42 8 52" fill="none" stroke="#d79a94" stroke-width="4"/>
+    <circle cx="10" cy="46" r="6" fill="#8a5b4a"/>
+    <circle cx="52" cy="46" r="6" fill="#8a5b4a"/>
+    <path d="M14 78c12 10 28 10 40 0" fill="none" stroke="#c9827c" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(756 486)">
+    <path d="M0 0c-64-30-126-18-150 34-18 38-8 84 26 118 42 42 104 40 136-6C38 106 40 26 0 0Z" fill="#fbe7d4" stroke="#d79a94" stroke-width="5"/>
+    <path d="M34 44c30-24 54-8 46 22-6 24-26 40-48 44" fill="#f1c7d0" stroke="#d79a94" stroke-width="5"/>
+    <path d="M-32 74c-22 10-36 28-26 46 10 16 34 14 46-6" fill="#f3cdd6" stroke="#d79a94" stroke-width="5"/>
+    <path d="M-10 46h.01" fill="none" stroke="#8a5b4a" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="52" cy="46" r="6" fill="#8a5b4a"/>
+    <path d="M10 72c10 12 26 14 38 4" fill="none" stroke="#c9827c" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g fill="#fbe8de" opacity=".9">
+    <circle cx="372" cy="196" r="5"/>
+    <circle cx="452" cy="148" r="3"/>
+    <circle cx="792" cy="176" r="4"/>
+    <circle cx="866" cy="132" r="3"/>
+  </g>
+</svg>

@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fdf3ea">
+  <meta name="description" content="Туристическая карта Волгодонска: 27 мест — собор, парки, набережная, музеи, памятники, ДК, театры, кинотеатры, кафе и рестораны. Пастельная иллюстрированная карта с поиском, фильтрами и экспортом в картинку.">
+  <title>Туристическая карта Волгодонска</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <noscript><div class="noscript">Для интерактивной карты нужен JavaScript. Включите его в настройках браузера.</div></noscript>
+
+  <!-- ============ SVG sprite: иконки и иллюстрации ============ -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="pinFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe2d1"/>
+        <stop offset="1" stop-color="#f6bda8"/>
+      </linearGradient>
+      <linearGradient id="pinFillLit" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffd5c3"/>
+        <stop offset="1" stop-color="#f2a18f"/>
+      </linearGradient>
+    </defs>
+
+    <!-- pictograms -->
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8 4.8-2Z"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 21v-4"/><path d="M12 3c3.2 0 5.6 2.2 5.6 5 0 .9-.2 1.7-.7 2.4 1.2.8 1.9 2.1 1.9 3.6 0 2.6-2.1 4.5-4.8 4.5H10c-2.7 0-4.8-1.9-4.8-4.5 0-1.5.7-2.8 1.9-3.6-.5-.7-.7-1.5-.7-2.4C6.4 5.2 8.8 3 12 3Z"/></symbol>
+    <symbol id="i-monument" viewBox="0 0 24 24"><path d="M12 2.5 13 13h-2L12 2.5Z"/><path d="M6 21h12M8 21v-4h8v4M9.5 17h5l1-4h-7l1 4Z"/><path d="m10.6 5.6 1.4-1.4 1.4 1.4"/></symbol>
+    <symbol id="i-church" viewBox="0 0 24 24"><path d="M12 2v4M10 4h4"/><path d="M12 6c2.6 0 4.4 1.6 4.4 4v2H7.6v-2C7.6 7.6 9.4 6 12 6Z"/><path d="M6 21h12M7.5 21v-5h9v5M10 16v-4M14 16v-4"/></symbol>
+    <symbol id="i-museum" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5H3Z"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 18h18M4 21h16"/></symbol>
+    <symbol id="i-stage" viewBox="0 0 24 24"><path d="M3 4c2 3 3 8 3 16M21 4c-2 3-3 8-3 16M6 4h12"/><path d="M6 20h12M10 9h4l1 5h-6l1-5Z"/><path d="m12 11 .6 1.3 1.4.2-1 1 .2 1.4-1.2-.7-1.2.7.2-1.4-1-1 1.4-.2L12 11Z"/></symbol>
+    <symbol id="i-theatre" viewBox="0 0 24 24"><path d="M3 5.5c2.6 1 5.4 1 8 0v6.5c0 3-1.8 5-4 5s-4-2-4-5V5.5Z"/><path d="M13 7.5c2.6 1 5.4 1 8 0V14c0 3-1.8 5-4 5s-4-2-4-5V7.5Z"/><path d="M5.6 9.6h.01M8.4 9.6h.01M5.8 12.6c.9.7 2.5.7 3.4 0"/><path d="M15.6 11.6h.01M18.4 11.6h.01M15.8 14.6c.9.7 2.5.7 3.4 0"/></symbol>
+    <symbol id="i-cinema" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2.5"/><path d="M7.5 5v13M16.5 5v13M3 9h3M3 13.5h3M3 18h3M18 9h3M18 13.5h3M18 18h3"/><path d="m10.8 10.4 3 2-3 2v-4Z"/></symbol>
+    <symbol id="i-ferris" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.4"/><circle cx="12" cy="10" r="1.4"/><path d="M12 3.6V2M12 16.4V18M5.6 10H4M20 10h-1.6M7.5 5.5 6.4 4.4M17.6 15.6l-1.1-1.1M16.5 5.5l1.1-1.1M6.4 15.6l1.1-1.1"/><path d="M9 21l3-5 3 5M8 21h8"/><circle cx="12" cy="3.6" r="1.1"/><circle cx="5.6" cy="10" r="1.1"/><circle cx="18.4" cy="10" r="1.1"/><circle cx="12" cy="16.4" r="1.1"/></symbol>
+    <symbol id="i-restaurant" viewBox="0 0 24 24"><path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 10v11"/><path d="M16.5 21V3c3 1.6 3.6 8.4 0 10"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h12v6a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V9Z"/><path d="M16 10.5h1.8a2.7 2.7 0 0 1 0 5.4H16"/><path d="M3.5 21h13"/><path d="M7.5 3c-.8 1.2-.8 2.2 0 3.4M11.5 3c-.8 1.2-.8 2.2 0 3.4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4.5 8h15l-1.2 12.2a1.6 1.6 0 0 1-1.6 1.4H7.3a1.6 1.6 0 0 1-1.6-1.4L4.5 8Z"/><path d="M8.8 8V6.4a3.2 3.2 0 0 1 6.4 0V8"/><path d="M9.6 12.2v1.6M14.4 12.2v1.6"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 7.5c2.2-2 4.2-2 6.3 0s4.2 2 6.3 0 4.2-2 6.3 0"/><path d="M2 12.5c2.2-2 4.2-2 6.3 0s4.2 2 6.3 0 4.2-2 6.3 0"/><path d="M2 17.5c2.2-2 4.2-2 6.3 0s4.2 2 6.3 0 4.2-2 6.3 0"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V9.4l5 3V9.4l5 3V9.4l5 3V21H3Z"/><path d="M7 17h1.4M11.5 17H13M16 17h1.4M7 5V2.5h3V5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.4C10.4 4.9 8.4 4.2 5.6 4.4a1 1 0 0 0-.9 1v12.2c0 .6.5 1.1 1.1 1 2.6-.2 4.6.4 6.2 1.9 1.6-1.5 3.6-2.1 6.2-1.9.6.1 1.1-.4 1.1-1V5.4a1 1 0 0 0-.9-1c-2.8-.2-4.8.5-6.4 2Z"/><path d="M12 6.4v14.1"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 5.3A2.3 2.3 0 0 1 6.3 3H20v16.6H6.3A2.3 2.3 0 0 0 4 21.9V5.3Z"/><path d="M8.4 7h7.6M8.4 10.6h5.6"/><path d="M4 19.6V5.3"/></symbol>
+    <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M4 18h16l-2.4 3H6.4L4 18Z"/><path d="M6 18V9h12v9M6 12h12M10 9V5h4v4"/><path d="M2.5 22c1.6-1.3 3.2-1.3 4.8 0s3.2 1.3 4.8 0 3.2-1.3 4.8 0 3.2 1.3 4.6 0"/></symbol>
+    <symbol id="i-fountain" viewBox="0 0 24 24"><ellipse cx="12" cy="19" rx="8" ry="2.6"/><path d="M12 16V7M6 16c0-4 2-7 6-7M18 16c0-4-2-7-6-7"/><path d="M9.6 3.7c.6 1 .6 1.8 0 2.8M12 2.6c.7 1.2.7 2.2 0 3.4M14.4 3.7c.6 1 .6 1.8 0 2.8"/></symbol>
+    <symbol id="i-pizza" viewBox="0 0 24 24"><path d="M12 3c4.4 0 8 1.2 8 1.2L12 21 4 4.2S7.6 3 12 3Z"/><path d="M4.9 8.2c4.6 1.2 9.6 1.2 14.2 0"/><circle cx="10" cy="11" r="1"/><circle cx="14.4" cy="12.6" r="1"/><circle cx="12" cy="16.4" r="1"/></symbol>
+    <symbol id="i-rope" viewBox="0 0 24 24"><path d="M3 6h4v13H3zM17 6h4v13h-4z"/><path d="M3 10c4.5 3 13.5 3 18 0M3 13c4.5 3 13.5 3 18 0"/><path d="M7 8v3M17 8v3M10 11v4M14 11v4"/></symbol>
+    <symbol id="i-hut" viewBox="0 0 24 24"><path d="M2 10.5 12 3l10 7.5"/><path d="M4.5 10v11h15V10"/><path d="M9 21v-6h6v6M4.5 13h15"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.4 10.2c0 5-7.4 10.3-7.4 10.3S4.6 15.2 4.6 10.2a7.4 7.4 0 1 1 14.8 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.4-4.4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.6 4.8a5.2 5.2 0 0 0-7.4 0L12 6l-1.2-1.2a5.2 5.2 0 0 0-7.4 7.4L12 20.8l8.6-8.6a5.2 5.2 0 0 0 0-7.4Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 1-2.6-5.9M20 4v7h-7"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.4M12 7.4h.01"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11M7.6 9.8 12 14.2l4.4-4.4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="5" r="2.4"/><path d="M8.4 19H15a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h6.6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.4 13.4 7.2 4.2M15.6 6.4 8.4 10.6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.4" r="2"/><path d="m9.4 21 1.8-5.6-2.4-2.6 1.2-4.4 3 2.6 3 1.2"/><path d="m12.6 13.4 2.7 2.4L17 21M8.8 13l1.6-4.6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><circle cx="8.4" cy="9.4" r="1.6"/><path d="m3.6 17 5-4.6 4 3.4 3-2.6 5 4.4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.2.9-4.5 4.3 1.1 6.1L12 17l-5.5 2.9 1.1-6.1L3.1 9.5l6.2-.9L12 3Z"/></symbol>
+
+    <!-- hero vignettes: 120x120, pastel mini-scenes -->
+    <symbol id="hero-sobor" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fde6e2"/>
+      <circle cx="96" cy="24" r="18" fill="#f9d6ac" opacity=".85"/>
+      <path d="M0 96c20-8 40-4 60-8s40-4 60 2v30H0Z" fill="#d6e6c2"/>
+      <path d="M0 104c24-6 44 0 64-2s36-4 56 0v18H0Z" fill="#c4dab0"/>
+      <g fill="#f8cfc8">
+        <rect x="8" y="78" width="18" height="18" rx="3"/>
+        <rect x="94" y="74" width="20" height="22" rx="3"/>
+        <rect x="20" y="88" width="14" height="12" rx="2"/>
+      </g>
+      <g>
+        <rect x="44" y="60" width="34" height="40" rx="3" fill="#fbeadd"/>
+        <rect x="38" y="72" width="46" height="28" rx="3" fill="#fdf1e6"/>
+        <path d="M38 72h46" stroke="#e8b7a6" stroke-width="2"/>
+        <g fill="#e8b888">
+          <path d="M52 50c0-9 16-9 16 0v10H52Z"/>
+          <path d="M46 60c0-7 12-7 12 0v8H46Z"/>
+          <path d="M62 60c0-7 12-7 12 0v8H62Z"/>
+          <path d="M57 34c0-8 6-8 6 0v8h-6Z"/>
+        </g>
+        <g stroke="#c99364" stroke-width="1.6">
+          <path d="M60 18v8M56.6 22h6.8"/>
+          <path d="M46 34v6M43.4 37h5.2"/>
+          <path d="M74 34v6M71.4 37h5.2"/>
+        </g>
+        <g fill="#f5a9a4">
+          <rect x="50" y="82" width="7" height="12" rx="3"/>
+          <rect x="64" y="82" width="7" height="12" rx="3"/>
+        </g>
+        <circle cx="61" cy="80" r="2.6" fill="#e8b888"/>
+      </g>
+      <g fill="#b9d6a2">
+        <circle cx="28" cy="82" r="8"/><circle cx="94" cy="82" r="7"/><circle cx="12" cy="92" r="6"/>
+      </g>
+    </symbol>
+
+    <symbol id="hero-park" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fde7dd"/>
+      <circle cx="26" cy="22" r="16" fill="#f9d6ac" opacity=".8"/>
+      <path d="M0 88c22-10 40-6 60-10s40-2 60 6v36H0Z" fill="#cfe2ba"/>
+      <path d="M0 100c24-6 44 0 66-4s34-2 54 2v22H0Z" fill="#bcd5a5"/>
+      <g stroke="#c98a74" stroke-width="2.4" fill="none">
+        <circle cx="70" cy="58" r="30"/>
+        <circle cx="70" cy="58" r="30" stroke-dasharray="3 7"/>
+        <path d="M70 28v60M40 58h60M49 37l42 42M91 37 49 79"/>
+        <path d="M70 87v14M56 104h28"/>
+      </g>
+      <g fill="#f6b8a8" stroke="#cf8b79" stroke-width="1.6">
+        <circle cx="70" cy="28" r="5"/>
+        <circle cx="100" cy="58" r="5"/>
+        <circle cx="70" cy="88" r="5"/>
+        <circle cx="40" cy="58" r="5"/>
+        <circle cx="49" cy="37" r="4.4" fill="#f8d1b8"/>
+        <circle cx="91" cy="37" r="4.4" fill="#f8d1b8"/>
+        <circle cx="91" cy="79" r="4.4" fill="#f8d1b8"/>
+        <circle cx="49" cy="79" r="4.4" fill="#f8d1b8"/>
+      </g>
+      <circle cx="70" cy="58" r="4" fill="#e9a48f"/>
+      <g fill="#a8c98d" stroke="#8fb578" stroke-width="1.4">
+        <circle cx="16" cy="86" r="11"/>
+        <circle cx="30" cy="76" r="8"/>
+        <circle cx="104" cy="82" r="10"/>
+        <circle cx="93" cy="72" r="7"/>
+        <circle cx="30" cy="96" r="6"/>
+      </g>
+      <g fill="#d9a06e">
+        <rect x="15" y="94" width="2.6" height="12"/>
+        <rect x="103" y="90" width="2.6" height="12"/>
+      </g>
+      <g fill="#f6c6b8"><circle cx="43" cy="106" r="3"/><circle cx="78" cy="110" r="2.4"/></g>
+    </symbol>
+
+    <symbol id="hero-stela" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fbe4e6"/>
+      <circle cx="92" cy="26" r="20" fill="#f8d3ad" opacity=".8"/>
+      <path d="M0 96c26-6 44-2 64-6s34-4 56 2v28H0Z" fill="#d2e3be"/>
+      <path d="M0 106h120v14H0Z" fill="#c0d6ab"/>
+      <g>
+        <rect x="52" y="34" width="16" height="66" rx="2" fill="#fbe9e0" stroke="#e2b3a4" stroke-width="1.6"/>
+        <path d="M52 48h16M52 86h16" stroke="#e8bcae" stroke-width="1.4"/>
+        <path d="m60 20 3.4 6.6 7.2 1-5.2 5 1.2 7.2-6.6-3.4-6.6 3.4 1.2-7.2-5.2-5 7.2-1L60 20Z" fill="#f2c07c" stroke="#d9a05a" stroke-width="1.2"/>
+        <rect x="42" y="100" width="36" height="8" rx="3" fill="#efc3b4"/>
+        <rect x="47" y="92" width="26" height="8" rx="3" fill="#f6d5c8"/>
+      </g>
+      <g fill="#a8c98d" stroke="#8fb578" stroke-width="1.4">
+        <circle cx="22" cy="90" r="10"/><circle cx="34" cy="80" r="7"/>
+        <circle cx="98" cy="88" r="9"/><circle cx="86" cy="80" r="6"/>
+      </g>
+      <g fill="#e8b59f">
+        <rect x="22" y="98" width="2.6" height="12"/>
+        <rect x="98" y="96" width="2.6" height="12"/>
+      </g>
+    </symbol>
+
+    <symbol id="hero-dk-oktyabr" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fde6e4"/>
+      <circle cx="24" cy="24" r="16" fill="#f9d6ac" opacity=".8"/>
+      <path d="M0 92h120v28H0Z" fill="#d3e3bf"/>
+      <path d="M0 102c30-6 60 2 90-2s20-2 30 0v20H0Z" fill="#c2d8ac"/>
+      <g>
+        <rect x="20" y="46" width="80" height="48" rx="2" fill="#fbe9dc"/>
+        <path d="M14 46h92l-8-10H22Z" fill="#f6c9bd"/>
+        <path d="M22 36h76" stroke="#e2ada2" stroke-width="2"/>
+        <g fill="#f3cfc3">
+          <rect x="26" y="54" width="7" height="40"/>
+          <rect x="38" y="54" width="7" height="40"/>
+          <rect x="50" y="54" width="7" height="40"/>
+          <rect x="62" y="54" width="7" height="40"/>
+          <rect x="74" y="54" width="7" height="40"/>
+          <rect x="86" y="54" width="7" height="40"/>
+        </g>
+        <rect x="52" y="70" width="16" height="24" rx="2" fill="#efb3a5"/>
+        <path d="M56 66h8" stroke="#d99b8f" stroke-width="2"/>
+        <rect x="18" y="94" width="84" height="6" rx="2" fill="#eabfb2"/>
+      </g>
+      <g fill="#a8c98d" stroke="#8fb578" stroke-width="1.4">
+        <circle cx="14" cy="86" r="8"/><circle cx="106" cy="84" r="9"/>
+      </g>
+    </symbol>
+
+    <symbol id="hero-dk-kurchatov" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fbe4e9"/>
+      <circle cx="98" cy="24" r="18" fill="#f8d3ad" opacity=".8"/>
+      <path d="M0 94h120v26H0Z" fill="#d7e5c4"/>
+      <path d="M0 104h120v16H0Z" fill="#c6dab2"/>
+      <g>
+        <rect x="18" y="40" width="84" height="56" rx="3" fill="#fbe9e4"/>
+        <path d="M18 40h84l-6-10H24Z" fill="#f4c6ce"/>
+        <g fill="#efc1cb">
+          <rect x="26" y="48" width="16" height="42" rx="2"/>
+          <rect x="52" y="48" width="16" height="42" rx="2"/>
+          <rect x="78" y="48" width="16" height="42" rx="2"/>
+        </g>
+        <g fill="#fff1e6">
+          <rect x="30" y="54" width="8" height="10" rx="1.5"/>
+          <rect x="56" y="54" width="8" height="10" rx="1.5"/>
+          <rect x="82" y="54" width="8" height="10" rx="1.5"/>
+          <rect x="30" y="70" width="8" height="10" rx="1.5"/>
+          <rect x="56" y="70" width="8" height="10" rx="1.5"/>
+          <rect x="82" y="70" width="8" height="10" rx="1.5"/>
+        </g>
+        <rect x="52" y="84" width="16" height="12" rx="2" fill="#e9b6be"/>
+        <path d="M18 96h84" stroke="#e5b7bd" stroke-width="2"/>
+      </g>
+      <g fill="#f2c07c">
+        <circle cx="60" cy="24" r="5"/><circle cx="60" cy="24" r="2" fill="#e0a55e"/>
+      </g>
+      <g fill="#a8c98d" stroke="#8fb578" stroke-width="1.4">
+        <circle cx="10" cy="90" r="7"/><circle cx="110" cy="88" r="8"/>
+      </g>
+    </symbol>
+
+    <symbol id="hero-atom" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fde5e2"/>
+      <circle cx="88" cy="24" r="18" fill="#f8d3ad" opacity=".8"/>
+      <path d="M0 96h120v24H0Z" fill="#d3e3bf"/>
+      <g transform="translate(60 58)">
+        <g fill="none" stroke="#c98a74" stroke-width="2.6">
+          <ellipse rx="42" ry="17"/>
+          <ellipse rx="42" ry="17" transform="rotate(60)"/>
+          <ellipse rx="42" ry="17" transform="rotate(120)"/>
+        </g>
+        <circle r="7" fill="#f2b18f" stroke="#cf8b6f" stroke-width="2"/>
+        <g fill="#f5c1b2">
+          <circle cx="42" cy="0" r="4"/>
+          <circle cx="-21" cy="36" r="4"/>
+          <circle cx="-21" cy="-36" r="4"/>
+        </g>
+      </g>
+      <g fill="#9c8a6c" stroke="#8a7860" stroke-width="1.2">
+        <circle cx="24" cy="100" r="5"/><circle cx="33" cy="96" r="5"/><circle cx="42" cy="100" r="5"/>
+      </g>
+      <g fill="#a8c98d">
+        <path d="M92 92c8-6 16-4 20 4-8 6-16 4-20-4Z"/>
+        <path d="M88 96c-8-2-14 2-14 9 8 2 13-3 14-9Z"/>
+      </g>
+    </symbol>
+
+    <symbol id="hero-komsomolets" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fbe3e8"/>
+      <circle cx="24" cy="22" r="16" fill="#f9d6ac" opacity=".8"/>
+      <path d="M0 94h120v26H0Z" fill="#e0d3c8"/>
+      <path d="M0 104h120v16H0Z" fill="#d2c2b6"/>
+      <g>
+        <rect x="22" y="40" width="76" height="56" rx="4" fill="#f9e6dc"/>
+        <path d="M22 40h76v14H22Z" fill="#f3c1c9"/>
+        <rect x="34" y="62" width="52" height="20" rx="4" fill="#fbd9a8"/>
+        <g fill="#d98f8a">
+          <rect x="40" y="68" width="10" height="8" rx="1.5"/>
+          <rect x="55" y="68" width="24" height="3" rx="1.5"/>
+          <rect x="55" y="74" width="16" height="2.4" rx="1.2"/>
+        </g>
+        <rect x="56" y="82" width="8" height="14" rx="2" fill="#e9b2ac"/>
+        <g fill="#efb9c1">
+          <rect x="28" y="62" width="4" height="26" rx="1.5"/>
+          <rect x="88" y="62" width="4" height="26" rx="1.5"/>
+        </g>
+      </g>
+      <g fill="#f8d0cf">
+        <circle cx="96" cy="50" r="7"/>
+        <circle cx="96" cy="50" r="6" fill="none" stroke="#e7a9a8" stroke-width="1.4"/>
+        <circle cx="96" cy="50" r="2" fill="#e7a9a8"/>
+        <circle cx="96" cy="46.5" r="1.2" fill="#e7a9a8"/>
+        <circle cx="99.5" cy="50" r="1.2" fill="#e7a9a8"/>
+        <circle cx="96" cy="53.5" r="1.2" fill="#e7a9a8"/>
+        <circle cx="92.5" cy="50" r="1.2" fill="#e7a9a8"/>
+      </g>
+      <g fill="#a8c98d"><circle cx="14" cy="88" r="7"/><circle cx="106" cy="90" r="6"/></g>
+    </symbol>
+
+    <symbol id="hero-vesenniy" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fbe4e8"/>
+      <circle cx="96" cy="22" r="16" fill="#f8d3ad" opacity=".8"/>
+      <path d="M0 96h120v24H0Z" fill="#d8e5c6"/>
+      <g>
+        <rect x="14" y="38" width="92" height="58" rx="5" fill="#fbe9df"/>
+        <path d="M14 38h92v12H14Z" fill="#f4c3cb"/>
+        <g fill="#f2ccd2">
+          <rect x="20" y="52" width="16" height="16" rx="3"/>
+          <rect x="42" y="52" width="16" height="16" rx="3"/>
+          <rect x="64" y="52" width="16" height="16" rx="3"/>
+          <rect x="86" y="52" width="14" height="16" rx="3"/>
+          <rect x="20" y="74" width="16" height="16" rx="3"/>
+          <rect x="64" y="74" width="16" height="16" rx="3"/>
+          <rect x="86" y="74" width="14" height="16" rx="3"/>
+        </g>
+        <rect x="42" y="74" width="16" height="22" rx="3" fill="#efb3a5"/>
+        <g fill="#f8e7c4">
+          <rect x="24" y="56" width="8" height="8" rx="1.5"/>
+          <rect x="46" y="56" width="8" height="8" rx="1.5"/>
+          <rect x="68" y="56" width="8" height="8" rx="1.5"/>
+          <rect x="90" y="56" width="6" height="8" rx="1.5"/>
+        </g>
+      </g>
+      <g fill="#a8c98d" stroke="#8fb578" stroke-width="1.4">
+        <circle cx="10" cy="92" r="7"/><circle cx="112" cy="90" r="6"/>
+      </g>
+      <g fill="#f6b9c1"><circle cx="24" cy="30" r="3"/><circle cx="102" cy="36" r="2.4"/></g>
+    </symbol>
+
+    <symbol id="hero-randevu" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fde5e0"/>
+      <circle cx="26" cy="22" r="16" fill="#f9d6ac" opacity=".8"/>
+      <path d="M0 94h120v26H0Z" fill="#d5e4c0"/>
+      <g>
+        <rect x="16" y="44" width="88" height="50" rx="3" fill="#fceae1"/>
+        <g fill="#f2b7b0">
+          <path d="M16 44h88l-7 9H23Z"/>
+          <path d="M23 53h74v4H23Z" opacity=".6"/>
+        </g>
+        <g fill="#f7d3c8">
+          <rect x="24" y="64" width="18" height="20" rx="2"/>
+          <rect x="78" y="64" width="18" height="20" rx="2"/>
+        </g>
+        <rect x="50" y="62" width="20" height="32" rx="2" fill="#efb0a4"/>
+        <rect x="54" y="68" width="12" height="14" rx="1.5" fill="#fff1e4"/>
+        <path d="M16 94h88" stroke="#e6b5a8" stroke-width="2"/>
+      </g>
+      <g>
+        <ellipse cx="60" cy="100" rx="20" ry="5" fill="#f0c9b6"/>
+        <rect x="56" y="96" width="8" height="3" rx="1.5" fill="#d9a08f"/>
+        <path d="M50 96c0-6 20-6 20 0" fill="none" stroke="#f7e3d2" stroke-width="4"/>
+        <circle cx="60" cy="88" r="3" fill="#f2c07c"/>
+      </g>
+      <g fill="#a8c98d"><circle cx="10" cy="88" r="7"/><circle cx="112" cy="86" r="6"/></g>
+    </symbol>
+
+    <symbol id="hero-kamin" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fde6dd"/>
+      <circle cx="94" cy="22" r="16" fill="#f8d3ad" opacity=".8"/>
+      <path d="M0 94h120v26H0Z" fill="#e9d3bf"/>
+      <g>
+        <path d="M18 94V52c0-14 11-25 25-25h30c14 0 25 11 25 25v42Z" fill="#f3c9b6"/>
+        <path d="M26 94V56c0-10 8-18 18-18h28c10 0 18 8 18 18v38Z" fill="#fbe6d7"/>
+        <path d="M36 94V62c0-8 6-14 14-14h16c8 0 14 6 14 14v32Z" fill="#e7a48b"/>
+        <path d="M42 94V66c0-5 4-9 9-9h6c5 0 9 4 9 9v28Z" fill="#f6c07a"/>
+        <rect x="14" y="92" width="88" height="7" rx="3" fill="#dcae98"/>
+      </g>
+      <g>
+        <circle cx="88" cy="66" r="20" fill="#f7d9a8" stroke="#dca870" stroke-width="2"/>
+        <circle cx="88" cy="66" r="15" fill="#f2c983"/>
+        <g fill="#d9856c">
+          <circle cx="84" cy="60" r="3.4"/><circle cx="94" cy="64" r="3"/>
+          <circle cx="86" cy="72" r="3"/><circle cx="92" cy="72" r="2.4"/>
+        </g>
+        <g fill="#a8b87a">
+          <circle cx="90" cy="58" r="2"/><circle cx="83" cy="68" r="2"/><circle cx="96" cy="70" r="1.8"/>
+        </g>
+      </g>
+      <g fill="#a8c98d"><circle cx="12" cy="90" r="6"/></g>
+    </symbol>
+
+    <symbol id="hero-embankment" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fde7e3"/>
+      <circle cx="60" cy="44" r="26" fill="#f8cfa4" opacity=".85"/>
+      <circle cx="60" cy="44" r="18" fill="#f9d9b3"/>
+      <path d="M0 66h120v54H0Z" fill="#cfe7ea"/>
+      <path d="M0 78c20-5 40 5 60 0s40-5 60 0v42H0Z" fill="#bfdfe6"/>
+      <g stroke="#a9d2dc" stroke-width="2" fill="none" opacity=".9">
+        <path d="M10 86c8-3 16 3 24 0M46 94c8-3 16 3 24 0M74 84c8-3 16 3 24 0M24 104c8-3 16 3 24 0M82 102c8-3 16 3 24 0"/>
+      </g>
+      <path d="M0 62c14-4 28-2 44-6s36-6 52-2 16 2 24 2v10H0Z" fill="#cfe2ba"/>
+      <g>
+        <path d="M14 74h30" stroke="#c98a74" stroke-width="3"/>
+        <path d="M18 74v10M40 74v10" stroke="#c98a74" stroke-width="3"/>
+        <path d="M64 50c0-8 6-14 14-14s14 6 14 14" fill="none" stroke="#c98a74" stroke-width="2.4"/>
+        <path d="M92 50c0-8 6-14 14-14s14 6 14 14" fill="none" stroke="#c98a74" stroke-width="2.4"/>
+        <circle cx="92" cy="56" r="3" fill="#e9a48f"/>
+      </g>
+      <g fill="#a8c98d" stroke="#8fb578" stroke-width="1.4">
+        <circle cx="18" cy="56" r="9"/><circle cx="34" cy="60" r="6"/><circle cx="104" cy="60" r="7"/>
+      </g>
+      <path d="M76 74l6-8 6 8Z" fill="#f6b8a8" stroke="#cf8b79" stroke-width="1.2"/>
+    </symbol>
+
+    <symbol id="hero-theatre" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fbe3e9"/>
+      <path d="M0 0h120v14c-40 8-80 8-120 0Z" fill="#d793a4"/>
+      <path d="M0 0h30c-4 30-4 60 0 90H0Z" fill="#c97f93"/>
+      <path d="M120 0H90c4 30 4 60 0 90h30Z" fill="#c97f93"/>
+      <path d="M0 96h120v24H0Z" fill="#dba3b0"/>
+      <g>
+        <rect x="40" y="58" width="40" height="38" rx="3" fill="#fbeadc"/>
+        <path d="M36 58h48l-6-8H42Z" fill="#f2c6cf"/>
+        <rect x="52" y="70" width="16" height="26" rx="2" fill="#e9b0bb"/>
+        <circle cx="60" cy="48" r="8" fill="#f7d3c4"/>
+        <path d="M56 44h.01M64 44h.01" stroke="#8a5b4a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M56 51c2 2 6 2 8 0" stroke="#c9827c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </g>
+      <g fill="#f6d0d5"><circle cx="20" cy="30" r="3"/><circle cx="100" cy="26" r="2.4"/><circle cx="30" cy="120" r="0"/></g>
+    </symbol>
+
+    <symbol id="hero-lemur" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fbe6d9"/>
+      <circle cx="96" cy="22" r="16" fill="#f8d3ad" opacity=".8"/>
+      <path d="M0 92h120v28H0Z" fill="#cfe2ba"/>
+      <g>
+        <rect x="18" y="34" width="8" height="62" rx="3" fill="#b98a75"/>
+        <rect x="94" y="30" width="8" height="66" rx="3" fill="#b98a75"/>
+        <g fill="#b7d69f" stroke="#93b57c" stroke-width="1.4">
+          <circle cx="22" cy="26" r="18"/><circle cx="34" cy="34" r="12"/>
+          <circle cx="98" cy="22" r="19"/><circle cx="86" cy="32" r="12"/>
+        </g>
+        <g stroke="#a97c66" stroke-width="2.4" fill="none">
+          <path d="M26 48c20 8 48 8 68 0"/>
+          <path d="M26 54c20 8 48 8 68 0"/>
+        </g>
+        <g stroke="#d8b08e" stroke-width="1.8">
+          <path d="M36 50v10M52 52v10M68 52v10M84 50v10"/>
+        </g>
+        <g fill="#e6a08e">
+          <rect x="33" y="60" width="7" height="4" rx="2"/>
+          <rect x="49" y="62" width="7" height="4" rx="2"/>
+          <rect x="65" y="62" width="7" height="4" rx="2"/>
+          <rect x="81" y="60" width="7" height="4" rx="2"/>
+        </g>
+        <g>
+          <circle cx="58" cy="72" r="8" fill="#f7d9c8" stroke="#c98d76" stroke-width="1.6"/>
+          <path d="M58 80v14M52 88h12M54 94l4 6 4-6" stroke="#8a5b4a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g fill="#e9b48f"><circle cx="16" cy="104" r="3"/><circle cx="104" cy="100" r="2.4"/></g>
+    </symbol>
+
+    <symbol id="hero-ginza" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fbeadf"/>
+      <circle cx="26" cy="24" r="16" fill="#f8d3ad" opacity=".7"/>
+      <path d="M0 82h120v38H0Z" fill="#efcdb9"/>
+      <path d="M0 82h120v5H0Z" fill="#e3b8a2"/>
+      <g>
+        <path d="M28 44h44v30c0 14-10 22-22 22s-22-8-22-22Z" fill="#fdf4ea"/>
+        <ellipse cx="50" cy="44" rx="22" ry="7" fill="#fff8ef"/>
+        <ellipse cx="50" cy="44" rx="17" ry="5" fill="#c08a6c"/>
+        <path d="M72 50c13 0 16 10 10 18-3 5-8 6-11 4" fill="none" stroke="#f3dccb" stroke-width="8" stroke-linecap="round"/>
+        <g fill="none" stroke="#fdf3e6" stroke-width="4" stroke-linecap="round">
+          <path d="M40 32c-4-7 4-11 0-18M50 30c-4-7 4-11 0-18M60 32c-4-7 4-11 0-18"/>
+        </g>
+      </g>
+      <g>
+        <ellipse cx="88" cy="88" rx="24" ry="8" fill="#eec6b1"/>
+        <g fill="#fbe6d2" stroke="#e6bfa8" stroke-width="1.2">
+          <rect x="72" y="74" width="16" height="10" rx="5"/>
+          <rect x="90" y="72" width="16" height="10" rx="5"/>
+        </g>
+        <circle cx="80" cy="79" r="4" fill="#e88f7c"/>
+        <circle cx="98" cy="77" r="4" fill="#e88f7c"/>
+      </g>
+      <g fill="#b7d69f"><path d="M12 96c8-4 14-2 18 4-8 4-14 2-18-4Z"/></g>
+    </symbol>
+  </svg>
+
+  <!-- ============ ЗАСТАВКА ============ -->
+  <section class="intro" id="intro" aria-label="Заставка">
+    <div class="intro__bg" aria-hidden="true">
+      <svg class="intro__art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="iskY" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fdf0e5"/>
+            <stop offset=".55" stop-color="#fbe0d2"/>
+            <stop offset="1" stop-color="#f6cfc0"/>
+          </linearGradient>
+          <linearGradient id="isWat" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c9e6ec"/>
+            <stop offset="1" stop-color="#b3dae4"/>
+          </linearGradient>
+          <linearGradient id="isLand" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f8e2d2"/>
+            <stop offset="1" stop-color="#f1d3bd"/>
+          </linearGradient>
+          <linearGradient id="isPark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#cde2b7"/>
+            <stop offset="1" stop-color="#bdd5a5"/>
+          </linearGradient>
+          <radialGradient id="isSun" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#fde6bd"/>
+            <stop offset=".55" stop-color="#fbd0a0"/>
+            <stop offset="1" stop-color="#fbd0a0" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="isGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#fff8f0" stop-opacity=".9"/>
+            <stop offset=".55" stop-color="#fff8f0" stop-opacity=".4"/>
+            <stop offset="1" stop-color="#fff8f0" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="1440" height="900" fill="url(#iskY)"/>
+        <circle cx="1150" cy="210" r="280" fill="url(#isSun)"/>
+        <circle cx="1150" cy="210" r="82" fill="#fbdcaa"/>
+
+        <g class="is-clouds" fill="#fdf6ee" opacity=".95">
+          <ellipse cx="236" cy="160" rx="118" ry="30"/>
+          <ellipse cx="316" cy="146" rx="66" ry="21"/>
+          <ellipse cx="900" cy="120" rx="92" ry="23"/>
+          <ellipse cx="640" cy="206" rx="66" ry="17" opacity=".7"/>
+          <ellipse cx="1284" cy="150" rx="60" ry="16" opacity=".7"/>
+        </g>
+
+        <!-- земля -->
+        <path d="M0 292c258 32 452 10 638 26 118 10 192 22 298 12 156-14 344-40 504-30v600H0Z" fill="url(#isLand)"/>
+
+        <!-- вода: водохранилище и залив -->
+        <path d="M0 0h1440v292c-130 24-250 6-368 22-150 20-240 50-394 40-186-12-400 8-678-24V0Z" fill="url(#isWat)"/>
+        <path d="M688 276h86l-12 122c-2 28-18 48-40 58h-4c-26-12-40-34-40-62 0-40 6-80 10-118Z" fill="url(#isWat)"/>
+        <ellipse cx="722" cy="506" rx="92" ry="76" fill="url(#isWat)"/>
+        <ellipse cx="686" cy="614" rx="36" ry="27" fill="url(#isWat)"/>
+        <path d="M0 288c-40-4-40 8-40 8v-10Z" fill="#b3dae4"/>
+
+        <!-- парки -->
+        <g fill="url(#isPark)" stroke="#b5cfa0" stroke-width="2">
+          <path d="M96 456c58-36 152-28 198 10 40 32 32 98-22 128-66 36-168 16-196-32-22-38-12-82 20-106Z"/>
+          <path d="M1128 440c58-32 150-20 184 22 30 40 12 102-44 128-62 28-152 6-172-40-16-36-4-86 32-110Z"/>
+          <path d="M604 640c48-22 118-12 138 24 18 32-4 76-48 90-48 14-110-6-120-42-8-28 6-58 30-72Z"/>
+          <path d="M316 700c40-16 94-8 112 20 14 24-2 58-38 70-40 12-90-4-98-32-6-22 4-46 24-58Z"/>
+        </g>
+        <g fill="#b7d29d" opacity=".85">
+          <path d="M124 486c34-18 84-12 106 10 20 22 12 58-22 74-38 18-96 4-108-24-10-24-2-48 24-60Z"/>
+          <path d="M1158 470c32-14 78-6 94 18 14 22-2 54-32 66-34 12-82 0-92-24-8-20 2-48 30-60Z"/>
+        </g>
+
+        <!-- кварталы: старый город -->
+        <g class="is-block">
+          <g fill="#f4b9c3">
+            <rect x="108" y="336" width="58" height="42" rx="6"/>
+            <rect x="180" y="336" width="70" height="42" rx="6"/>
+            <rect x="264" y="336" width="54" height="42" rx="6"/>
+            <rect x="332" y="336" width="66" height="42" rx="6"/>
+            <rect x="412" y="336" width="58" height="42" rx="6"/>
+            <rect x="108" y="394" width="70" height="46" rx="6"/>
+            <rect x="192" y="394" width="54" height="46" rx="6"/>
+            <rect x="260" y="394" width="72" height="46" rx="6"/>
+            <rect x="346" y="394" width="52" height="46" rx="6"/>
+            <rect x="412" y="394" width="58" height="46" rx="6"/>
+            <rect x="108" y="456" width="54" height="44" rx="6"/>
+            <rect x="176" y="456" width="68" height="44" rx="6"/>
+            <rect x="258" y="456" width="58" height="44" rx="6"/>
+            <rect x="330" y="456" width="62" height="44" rx="6"/>
+            <rect x="406" y="456" width="64" height="44" rx="6"/>
+            <rect x="108" y="516" width="66" height="48" rx="6"/>
+            <rect x="188" y="516" width="58" height="48" rx="6"/>
+            <rect x="260" y="516" width="64" height="48" rx="6"/>
+            <rect x="338" y="516" width="56" height="48" rx="6"/>
+            <rect x="408" y="516" width="62" height="48" rx="6"/>
+            <rect x="124" y="580" width="60" height="42" rx="6"/>
+            <rect x="198" y="580" width="72" height="42" rx="6"/>
+            <rect x="284" y="580" width="54" height="42" rx="6"/>
+            <rect x="352" y="580" width="68" height="42" rx="6"/>
+          </g>
+          <g fill="#fad3d8">
+            <rect x="120" y="348" width="30" height="18" rx="3"/>
+            <rect x="196" y="348" width="36" height="18" rx="3"/>
+            <rect x="276" y="348" width="26" height="18" rx="3"/>
+            <rect x="122" y="408" width="38" height="18" rx="3"/>
+            <rect x="276" y="408" width="34" height="18" rx="3"/>
+            <rect x="358" y="468" width="26" height="18" rx="3"/>
+            <rect x="120" y="528" width="32" height="20" rx="3"/>
+            <rect x="272" y="528" width="38" height="20" rx="3"/>
+            <rect x="212" y="592" width="34" height="16" rx="3"/>
+          </g>
+        </g>
+
+        <!-- кварталы: новый город -->
+        <g class="is-block is-block--b">
+          <g fill="#f4bcc6">
+            <rect x="880" y="330" width="62" height="44" rx="6"/>
+            <rect x="956" y="330" width="52" height="44" rx="6"/>
+            <rect x="1022" y="330" width="74" height="44" rx="6"/>
+            <rect x="1110" y="330" width="56" height="44" rx="6"/>
+            <rect x="1180" y="330" width="68" height="44" rx="6"/>
+            <rect x="1262" y="330" width="58" height="44" rx="6"/>
+            <rect x="880" y="388" width="54" height="46" rx="6"/>
+            <rect x="948" y="388" width="66" height="46" rx="6"/>
+            <rect x="1028" y="388" width="54" height="46" rx="6"/>
+            <rect x="1096" y="388" width="66" height="46" rx="6"/>
+            <rect x="1176" y="388" width="56" height="46" rx="6"/>
+            <rect x="1246" y="388" width="74" height="46" rx="6"/>
+            <rect x="880" y="448" width="68" height="48" rx="6"/>
+            <rect x="962" y="448" width="56" height="48" rx="6"/>
+            <rect x="1032" y="448" width="64" height="48" rx="6"/>
+            <rect x="1110" y="448" width="54" height="48" rx="6"/>
+            <rect x="1178" y="448" width="70" height="48" rx="6"/>
+            <rect x="1262" y="448" width="58" height="48" rx="6"/>
+            <rect x="880" y="510" width="58" height="46" rx="6"/>
+            <rect x="952" y="510" width="70" height="46" rx="6"/>
+            <rect x="1036" y="510" width="54" height="46" rx="6"/>
+            <rect x="1104" y="510" width="64" height="46" rx="6"/>
+            <rect x="1182" y="510" width="54" height="46" rx="6"/>
+            <rect x="1250" y="510" width="70" height="46" rx="6"/>
+            <rect x="894" y="570" width="64" height="42" rx="6"/>
+            <rect x="972" y="570" width="54" height="42" rx="6"/>
+            <rect x="1040" y="570" width="66" height="42" rx="6"/>
+            <rect x="1120" y="570" width="58" height="42" rx="6"/>
+            <rect x="1192" y="570" width="62" height="42" rx="6"/>
+            <rect x="1268" y="570" width="52" height="42" rx="6"/>
+          </g>
+          <g fill="#fbd5da">
+            <rect x="892" y="342" width="36" height="18" rx="3"/>
+            <rect x="1036" y="342" width="44" height="18" rx="3"/>
+            <rect x="1194" y="342" width="38" height="18" rx="3"/>
+            <rect x="960" y="400" width="40" height="18" rx="3"/>
+            <rect x="1108" y="400" width="40" height="18" rx="3"/>
+            <rect x="1258" y="400" width="48" height="18" rx="3"/>
+            <rect x="892" y="460" width="40" height="20" rx="3"/>
+            <rect x="1044" y="460" width="38" height="20" rx="3"/>
+            <rect x="1190" y="460" width="44" height="20" rx="3"/>
+            <rect x="964" y="522" width="44" height="18" rx="3"/>
+            <rect x="1116" y="522" width="36" height="18" rx="3"/>
+            <rect x="1262" y="522" width="44" height="18" rx="3"/>
+            <rect x="1052" y="582" width="40" height="16" rx="3"/>
+            <rect x="1204" y="582" width="34" height="16" rx="3"/>
+          </g>
+        </g>
+
+        <!-- нижние кварталы -->
+        <g fill="#f4b9c3">
+          <rect x="108" y="638" width="64" height="44" rx="6"/>
+          <rect x="182" y="638" width="72" height="44" rx="6"/>
+          <rect x="264" y="638" width="56" height="44" rx="6"/>
+          <rect x="330" y="638" width="70" height="44" rx="6"/>
+          <rect x="410" y="638" width="60" height="44" rx="6"/>
+          <rect x="880" y="630" width="66" height="44" rx="6"/>
+          <rect x="956" y="630" width="52" height="44" rx="6"/>
+          <rect x="1018" y="630" width="70" height="44" rx="6"/>
+          <rect x="1098" y="630" width="58" height="44" rx="6"/>
+          <rect x="1166" y="630" width="72" height="44" rx="6"/>
+          <rect x="1248" y="630" width="62" height="44" rx="6"/>
+        </g>
+        <g fill="#fad3d8">
+          <rect x="120" y="650" width="34" height="18" rx="3"/>
+          <rect x="278" y="650" width="28" height="18" rx="3"/>
+          <rect x="1030" y="642" width="40" height="18" rx="3"/>
+          <rect x="1180" y="642" width="38" height="18" rx="3"/>
+        </g>
+
+        <!-- дороги -->
+        <g stroke="#e8859f" stroke-linecap="round" fill="none">
+          <path d="M64 682c180 2 340 2 470 0" stroke-width="9"/>
+          <path d="M846 676c160-2 340-2 510 2" stroke-width="9"/>
+          <path d="M64 382c180 4 340 4 470 0" stroke-width="15"/>
+          <path d="M64 504c180-6 350-4 474 4" stroke-width="11"/>
+          <path d="M64 626c180-8 350-8 466 0" stroke-width="10"/>
+          <path d="M132 314c12 120 9 240 2 360" stroke-width="11"/>
+          <path d="M300 314c-6 116-2 236 4 358" stroke-width="9"/>
+          <path d="M470 316c-8 118-8 236-4 356" stroke-width="9"/>
+          <path d="M846 318c10 120 8 240 2 356" stroke-width="15"/>
+          <path d="M1000 318c-8 118-4 238 4 356" stroke-width="10"/>
+          <path d="M1168 322c-6 116-2 236 4 354" stroke-width="10"/>
+          <path d="M1330 326c-8 114-6 234 0 350" stroke-width="9"/>
+          <path d="M846 374c160-2 340-2 520 6" stroke-width="11"/>
+          <path d="M850 488c170 2 340 8 510 2" stroke-width="10"/>
+          <path d="M856 606c160-4 340-6 500 0" stroke-width="9"/>
+        </g>
+        <g stroke="#fff4ea" stroke-linecap="round" fill="none" stroke-dasharray="10 12" opacity=".85">
+          <path d="M64 382c180 4 340 4 470 0" stroke-width="3"/>
+          <path d="M846 374c160-2 340-2 520 6" stroke-width="3"/>
+          <path d="M132 314c12 120 9 240 2 360" stroke-width="2.5"/>
+          <path d="M846 318c10 120 8 240 2 356" stroke-width="3"/>
+        </g>
+
+        <!-- мост через залив -->
+        <g>
+          <path d="M622 512c74-30 154-30 226 0" stroke="#e2ab9d" stroke-width="15" fill="none" stroke-linecap="round"/>
+          <path d="M622 512c74-30 154-30 226 0" stroke="#fff4ea" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <g stroke="#d99f90" stroke-width="3" fill="none">
+            <path d="M644 504v-16M686 494v-16M736 492v-16M786 498v-16M820 508v-16"/>
+            <path d="M644 488c30-10 76-10 106-2M762 486c26-2 46 2 60 8"/>
+          </g>
+        </g>
+
+        <!-- колесо обозрения в парке -->
+        <g class="is-wheel" transform="translate(292 462)">
+          <g stroke="#c98a74" stroke-width="3" fill="none">
+            <circle r="44"/>
+            <circle r="44" stroke-dasharray="3 10"/>
+            <path d="M0-44V44M-44 0H44M-31-31 31 31M31-31-31 31"/>
+          </g>
+          <g fill="#f2a9a0" stroke="#cf8b79" stroke-width="2">
+            <circle cx="0" cy="-44" r="6"/>
+            <circle cx="31" cy="-31" r="6"/>
+            <circle cx="44" cy="0" r="6"/>
+            <circle cx="31" cy="31" r="6"/>
+            <circle cx="0" cy="44" r="6"/>
+            <circle cx="-31" cy="31" r="6"/>
+            <circle cx="-44" cy="0" r="6"/>
+            <circle cx="-31" cy="-31" r="6"/>
+          </g>
+          <circle r="6" fill="#c9748c"/>
+        </g>
+
+        <!-- деревья -->
+        <g fill="#9fc47f">
+          <circle cx="530" cy="326" r="11"/><circle cx="558" cy="318" r="8"/>
+          <circle cx="860" cy="306" r="10"/><circle cx="884" cy="314" r="7"/>
+          <circle cx="590" cy="596" r="10"/><circle cx="614" cy="608" r="7"/>
+          <circle cx="1356" cy="326" r="10"/><circle cx="1380" cy="340" r="8"/>
+          <circle cx="910" cy="668" r="9"/><circle cx="1150" cy="676" r="10"/>
+          <circle cx="150" cy="668" r="9"/><circle cx="200" cy="686" r="7"/>
+          <circle cx="700" cy="696" r="10"/><circle cx="730" cy="712" r="7"/>
+          <circle cx="1210" cy="686" r="8"/><circle cx="500" cy="696" r="8"/>
+          <circle cx="372" cy="330" r="7"/><circle cx="1060" cy="322" r="7"/>
+        </g>
+        <g fill="#b9d6a2">
+          <circle cx="546" cy="336" r="5"/><circle cx="874" cy="296" r="5"/>
+          <circle cx="1372" cy="346" r="5"/><circle cx="716" cy="686" r="5"/>
+        </g>
+
+        <!-- подписи -->
+        <g font-family="Nunito, sans-serif" font-size="15" font-weight="700">
+          <g>
+            <rect x="606" y="398" width="122" height="26" rx="13" fill="#fffaf4" opacity=".9"/>
+            <text x="667" y="416" text-anchor="middle" fill="#a26a5e">Старый город</text>
+          </g>
+          <g>
+            <rect x="1114" y="294" width="132" height="26" rx="13" fill="#fffaf4" opacity=".9"/>
+            <text x="1180" y="312" text-anchor="middle" fill="#a26a5e">Новый город</text>
+          </g>
+        </g>
+
+        <!-- движущиеся машины -->
+        <defs>
+          <path id="roadA" d="M64 382c180 4 340 4 470 0"/>
+          <path id="roadB" d="M846 374c160-2 340-2 520 6"/>
+          <path id="roadC" d="M300 314c-6 116-2 236 4 358"/>
+          <path id="roadD" d="M846 318c10 120 8 240 2 356"/>
+          <path id="roadE" d="M850 488c170 2 340 8 510 2"/>
+          <path id="boatPath" d="M742 340c18 44 30 90 26 138"/>
+        </defs>
+
+        <g class="is-car">
+          <rect x="-11" y="-6" width="26" height="12" rx="6" fill="#f3ac97" stroke="#d98d7c" stroke-width="2"/>
+          <rect x="-3" y="-11" width="13" height="8" rx="3" fill="#fbdfd2"/>
+          <animateMotion dur="17s" repeatCount="indefinite" rotate="auto"><mpath href="#roadA"/></animateMotion>
+        </g>
+        <g class="is-car">
+          <rect x="-11" y="-6" width="24" height="12" rx="6" fill="#e8a6b8" stroke="#cc8598" stroke-width="2"/>
+          <rect x="-2" y="-11" width="12" height="8" rx="3" fill="#fbe3e9"/>
+          <animateMotion dur="22s" begin="-7s" repeatCount="indefinite" rotate="auto"><mpath href="#roadB"/></animateMotion>
+        </g>
+        <g class="is-car">
+          <rect x="-10" y="-5" width="22" height="11" rx="6" fill="#f3c79c" stroke="#d3a377" stroke-width="2"/>
+          <rect x="-2" y="-10" width="11" height="7" rx="3" fill="#fdf0dd"/>
+          <animateMotion dur="20s" begin="-12s" repeatCount="indefinite" rotate="auto"><mpath href="#roadC"/></animateMotion>
+        </g>
+        <g class="is-car">
+          <rect x="-10" y="-5" width="21" height="11" rx="6" fill="#c9b8d6" stroke="#a997b8" stroke-width="2"/>
+          <animateMotion dur="25s" begin="-4s" repeatCount="indefinite" rotate="auto"><mpath href="#roadD"/></animateMotion>
+        </g>
+        <g class="is-car">
+          <rect x="-9" y="-5" width="20" height="10" rx="5" fill="#f6b0a2" stroke="#d98d7c" stroke-width="2"/>
+          <animateMotion dur="19s" begin="-14s" repeatCount="indefinite" rotate="auto"><mpath href="#roadE"/></animateMotion>
+        </g>
+
+        <!-- лодка -->
+        <g class="is-boat">
+          <path d="M-24 0h48l-9 13h-30Z" fill="#fdf3e8" stroke="#c98f7e" stroke-width="2"/>
+          <path d="M4-17 22 0H4Z" fill="#f9dccb" stroke="#c98f7e" stroke-width="1.6"/>
+          <rect x="-4" y="-17" width="8" height="17" rx="2" fill="#f3c7a8"/>
+          <animateMotion dur="18s" repeatCount="indefinite" rotate="auto"><mpath href="#boatPath"/></animateMotion>
+        </g>
+
+        <!-- птицы -->
+        <g class="is-birds" stroke="#b98c7d" stroke-width="2.6" fill="none" stroke-linecap="round">
+          <path d="M600 242c9-9 18-9 27 0 9-9 18-9 27 0"/>
+          <path d="M690 214c7-7 14-7 21 0 7-7 14-7 21 0"/>
+        </g>
+
+        <!-- метки-пины -->
+        <g class="is-pins">
+          <g transform="translate(470 314)">
+            <path d="M0 0c-12 0-21-9-21-20S-12-40 0-40s21 9 21 20S12 0 0 0Z" fill="#f8c6b4" stroke="#fff7ef" stroke-width="3"/>
+            <circle cx="0" cy="-20" r="7" fill="#8a5b4a"/>
+          </g>
+          <g transform="translate(1020 296)">
+            <path d="M0 0c-12 0-21-9-21-20S-12-40 0-40s21 9 21 20S12 0 0 0Z" fill="#f8c6b4" stroke="#fff7ef" stroke-width="3"/>
+            <circle cx="0" cy="-20" r="7" fill="#8a5b4a"/>
+          </g>
+          <g transform="translate(1236 292)">
+            <path d="M0 0c-12 0-21-9-21-20S-12-40 0-40s21 9 21 20S12 0 0 0Z" fill="#f8c6b4" stroke="#fff7ef" stroke-width="3"/>
+            <circle cx="0" cy="-20" r="7" fill="#8a5b4a"/>
+          </g>
+        </g>
+
+        <rect width="1440" height="900" fill="url(#isGlow)" opacity=".22" style="mix-blend-mode:screen"/>
+      </svg>
+    </div>
+
+    <div class="intro__panel">
+      <p class="intro__eyebrow">Ростовская область · Россия</p>
+      <h1 class="intro__title">Туристическая<br>карта Волгодонска</h1>
+      <p class="intro__lead">Пастельный город, 27 мест и маршруты по берегам Дона</p>
+      <div class="intro__progress" aria-hidden="true"><span></span></div>
+      <p class="intro__status" id="introStatus">Рисуем город…</p>
+    </div>
+
+    <div class="intro__cta">
+      <button class="intro__skip" id="introSkip" type="button">Войти на карту</button>
+      <p class="intro__facts"><span>27 мест</span><i></i><span>5 маршрутов</span><i></i><span>пастельная карта</span></p>
+    </div>
+  </section>
+
+  <!-- ============ ПРИЛОЖЕНИЕ ============ -->
+  <div class="app" id="app">
+    <header class="topbar">
+      <button class="brand" id="brandHome" type="button" aria-label="Показать весь город">
+        <span class="brand__mark" aria-hidden="true">
+          <svg class="icon"><use href="#i-compass"></use></svg>
+        </span>
+        <span class="brand__text">
+          <strong>Волгодонск</strong>
+          <small>туристическая карта</small>
+        </span>
+      </button>
+
+      <div class="searchbox">
+        <svg class="icon searchbox__icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <label class="visually-hidden" for="searchInput">Найти место или улицу</label>
+        <input id="searchInput" type="search" placeholder="Найти место или улицу" autocomplete="off" spellcheck="false">
+        <kbd aria-hidden="true">/</kbd>
+        <button class="searchbox__clear" id="searchClear" type="button" aria-label="Очистить поиск" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <div class="searchbox__results" id="searchResults" hidden></div>
+      </div>
+
+      <div class="topbar__actions">
+        <button class="pill-btn" type="button" data-open-routes>
+          <svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg>
+          <span>Маршруты</span>
+        </button>
+        <button class="pill-btn" type="button" id="btnExport">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span>Картинка</span>
+        </button>
+        <button class="icon-btn" type="button" data-open-about aria-label="О карте" title="О карте">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        </button>
+        <button class="icon-btn list-toggle" type="button" id="listToggle" aria-label="Список мест" aria-expanded="true" title="Список мест">
+          <svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="filterbar" role="group" aria-label="Фильтры по категориям">
+      <div class="filters" id="filters"></div>
+      <button class="filters__more" type="button" id="filtersMore" aria-label="Показать ещё категории" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+      </button>
+      <button class="fav-filter" type="button" id="favFilter" aria-pressed="false" title="Избранное">
+        <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg>
+        <span id="favCount">0</span>
+      </button>
+    </div>
+
+    <main class="stage">
+      <aside class="panel" id="panel" aria-label="Список мест">
+        <div class="panel__head">
+          <div class="panel__title-wrap">
+            <h2 id="panelTitle">Все места</h2>
+            <span class="panel__count" id="panelCount">27</span>
+          </div>
+          <button class="panel__close" type="button" id="panelClose" aria-label="Скрыть список">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div class="panel__list" id="placeList" tabindex="0"></div>
+        <div class="panel__foot">
+          <span>Данные: © OpenStreetMap</span>
+          <button type="button" class="link-btn" data-open-about>О проекте</button>
+        </div>
+      </aside>
+
+      <div class="map-wrap">
+        <div class="map" id="map" aria-label="Карта Волгодонска"></div>
+
+        <div class="map-tools">
+          <button class="round-btn" type="button" id="btnLocate" aria-label="Моё местоположение" title="Моё местоположение">
+            <svg class="icon" aria-hidden="true"><use href="#i-locate"></use></svg>
+          </button>
+          <button class="round-btn" type="button" id="btnReset" aria-label="Показать весь город" title="Весь город">
+            <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>
+          </button>
+          <div class="zoom-stack">
+            <button class="round-btn" type="button" id="btnZoomIn" aria-label="Приблизить" title="Приблизить">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            </button>
+            <button class="round-btn" type="button" id="btnZoomOut" aria-label="Отдалить" title="Отдалить">
+              <svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="map-legend" id="mapLegend">
+          <span class="map-legend__dot"></span>
+          <span id="legendText">27 мест на карте</span>
+        </div>
+
+        <div class="route-banner" id="routeBanner" hidden></div>
+
+        <section class="detail" id="detail" role="dialog" aria-modal="false" aria-label="Информация о месте" aria-hidden="true"></section>
+
+        <div class="map-hint" id="mapHint">
+          <svg class="icon" aria-hidden="true"><use href="#i-walk"></use></svg>
+          <span>Колесо — масштаб, перетаскивание — прогулка</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ============ МОДАЛЬНЫЕ ОКНА ============ -->
+  <div class="modal" id="routesModal" hidden>
+    <div class="modal__card modal__card--wide" role="dialog" aria-modal="true" aria-labelledby="routesTitle">
+      <div class="modal__head">
+        <div>
+          <p class="eyebrow">Подборки</p>
+          <h2 id="routesTitle">Маршруты по городу</h2>
+          <p class="modal__lead">Пять способов посмотреть Волгодонск: старый город, Новый город, литературные адреса, вкусы и большой круг по следам Волго-Дона.</p>
+        </div>
+        <button class="round-btn" type="button" data-close-modal="routesModal" aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="route-grid" id="routeGrid"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="aboutModal" hidden>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <div class="modal__head">
+        <div>
+          <p class="eyebrow">О проекте</p>
+          <h2 id="aboutTitle">Город, нарисованный в пастели</h2>
+        </div>
+        <button class="round-btn" type="button" data-close-modal="aboutModal" aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="about">
+        <p>Это интерактивная туристическая карта Волгодонска: 27 мест и пять маршрутов. Карта нарисована по данным OpenStreetMap в пастельной палитре — с водой, парками, кварталами, мостами и дорогами города.</p>
+        <div class="about__grid">
+          <div class="about__card">
+            <span class="about__label">Основа</span>
+            <strong>OpenStreetMap</strong>
+            <p>Геометрия улиц, кварталов, воды и парков. Данные — ODbL.</p>
+          </div>
+          <div class="about__card">
+            <span class="about__label">Фотографии</span>
+            <strong>Wikimedia Commons</strong>
+            <p>Авторы и лицензии указаны в карточках. Часть объектов нарисована специально для проекта.</p>
+          </div>
+          <div class="about__card">
+            <span class="about__label">Экспорт</span>
+            <strong>Карта в картинке</strong>
+            <p>Кнопка «Картинка» сохраняет открытую область карты в PNG — с подписями и легендой.</p>
+          </div>
+        </div>
+        <p class="about__note">Координаты и режим работы носят справочный характер: перед визитом сверьтесь с официальными источниками. Это независимый демонстрационный проект, не официальный сайт города.</p>
+        <div class="about__actions">
+          <button class="btn btn--primary" type="button" data-close-modal="aboutModal">Продолжить прогулку</button>
+          <button class="btn btn--ghost" type="button" data-open-routes>Смотреть маршруты</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" type="button" id="lightboxClose" aria-label="Закрыть изображение">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img id="lightboxImage" src="" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="assets/map/city-map.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

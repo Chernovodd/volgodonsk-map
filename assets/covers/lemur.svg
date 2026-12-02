@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Иллюстрация: верёвочный городок в парке">
+  <defs>
+    <linearGradient id="lsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe9e2"/>
+      <stop offset=".5" stop-color="#f9dccb"/>
+      <stop offset="1" stop-color="#f3c9b4"/>
+    </linearGradient>
+    <linearGradient id="lgrass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe3ba"/>
+      <stop offset="1" stop-color="#b3d29d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#lsky)"/>
+  <circle cx="236" cy="188" r="92" fill="#fbe0b0" opacity=".9"/>
+  <circle cx="236" cy="188" r="136" fill="none" stroke="#f4d2a4" stroke-width="2" opacity=".5"/>
+
+  <path d="M0 596c140-34 250-6 380-26s250-46 380-20 280 54 440 24v326H0Z" fill="#d8e8c2"/>
+  <path d="M0 690c170-26 300 4 460-14s270-26 400-8 210 16 340 4v228H0Z" fill="url(#lgrass)"/>
+
+  <g fill="#a8c98f">
+    <ellipse cx="180" cy="470" rx="130" ry="86"/>
+    <ellipse cx="1040" cy="450" rx="150" ry="94"/>
+    <ellipse cx="640" cy="410" rx="96" ry="64"/>
+  </g>
+
+  <g>
+    <rect x="168" y="300" width="26" height="330" rx="10" fill="#b98a75"/>
+    <rect x="1010" y="280" width="26" height="350" rx="10" fill="#b98a75"/>
+    <g fill="#cfe3b6" stroke="#93b57c" stroke-width="2">
+      <circle cx="180" cy="286" r="104"/>
+      <circle cx="246" cy="330" r="74"/>
+      <circle cx="120" cy="344" r="66"/>
+      <circle cx="1023" cy="268" r="112"/>
+      <circle cx="956" cy="326" r="76"/>
+      <circle cx="1092" cy="330" r="68"/>
+    </g>
+    <g fill="#b9d6a0" opacity=".9">
+      <circle cx="150" cy="262" r="46"/>
+      <circle cx="1032" cy="242" r="52"/>
+    </g>
+
+    <g stroke="#a97c66" stroke-width="5" fill="none" opacity=".9">
+      <path d="M206 430c140 24 280 24 420-2"/>
+      <path d="M206 452c140 24 280 24 420-2"/>
+      <path d="M626 428c120 26 240 26 360 2"/>
+      <path d="M626 450c120 26 240 26 360 2"/>
+    </g>
+    <g stroke="#d8b08e" stroke-width="3" opacity=".9">
+      <path d="M246 432v68M326 438v70M406 438v68M486 434v64M566 430v62"/>
+      <path d="M686 430v56M766 434v60M846 438v58M926 434v54"/>
+    </g>
+    <g fill="#e6a08e">
+      <rect x="240" y="496" width="16" height="8" rx="4"/>
+      <rect x="320" y="504" width="16" height="8" rx="4"/>
+      <rect x="400" y="502" width="16" height="8" rx="4"/>
+      <rect x="480" y="494" width="16" height="8" rx="4"/>
+      <rect x="560" y="488" width="16" height="8" rx="4"/>
+      <rect x="680" y="482" width="16" height="8" rx="4"/>
+      <rect x="760" y="490" width="16" height="8" rx="4"/>
+      <rect x="840" y="492" width="16" height="8" rx="4"/>
+      <rect x="920" y="484" width="16" height="8" rx="4"/>
+    </g>
+  </g>
+
+  <g transform="translate(352 440)">
+    <circle cx="0" cy="0" r="30" fill="#f7d9c8" stroke="#c98d76" stroke-width="4"/>
+    <path d="M-22 4h44M-6-26v-14M8-26v-14" stroke="#8a5b4a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-18 30v66M18 30v66M-18 62h36" stroke="#8a5b4a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-30 40l-24 30M30 40l24 30" stroke="#8a5b4a" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(742 470)">
+    <circle cx="0" cy="0" r="32" fill="#f9dfcf" stroke="#c98d76" stroke-width="4"/>
+    <path d="M-24 2h48M-8-28v-16M10-28v-16" stroke="#8a5b4a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-20 32v70M20 32v70M-20 66h40" stroke="#8a5b4a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-32 44l-28 34M32 44l28 34" stroke="#8a5b4a" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <g fill="#f7e2d4">
+    <ellipse cx="520" cy="196" rx="118" ry="32"/>
+    <ellipse cx="602" cy="176" rx="62" ry="24"/>
+    <ellipse cx="842" cy="146" rx="78" ry="22"/>
+  </g>
+  <g stroke="#c98d76" stroke-width="3" fill="none" opacity=".7">
+    <path d="M880 220q20-20 40 0q20-20 40 0"/>
+  </g>
+  <g fill="#e9b48f">
+    <circle cx="470" cy="740" r="7"/>
+    <circle cx="530" cy="782" r="5"/>
+    <circle cx="900" cy="754" r="6"/>
+    <circle cx="966" cy="796" r="4"/>
+  </g>
+</svg>

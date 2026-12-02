@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Иллюстрация: стела Победы на площади">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d7d5c7"/>
+      <stop offset=".5" stop-color="#e7d3b6"/>
+      <stop offset="1" stop-color="#d3ad86"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b8b2a5"/>
+      <stop offset=".45" stop-color="#948d80"/>
+      <stop offset="1" stop-color="#746e63"/>
+    </linearGradient>
+    <linearGradient id="stoneDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a8274"/>
+      <stop offset="1" stop-color="#5f5a50"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c1b6a2"/>
+      <stop offset="1" stop-color="#a4937b"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff0ce"/>
+      <stop offset="1" stop-color="#e9bd83"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <circle cx="910" cy="210" r="104" fill="url(#sun)" opacity=".65"/>
+  <circle cx="910" cy="210" r="146" fill="none" stroke="#efd7ae" stroke-width="2" opacity=".45"/>
+  <path d="M0 596c160-42 286-14 424-26s240-34 390-16 256 42 386 20v326H0Z" fill="#8f8b72" opacity=".48"/>
+  <path d="M0 650c158-18 282 8 410-4s262-24 394-8 246 28 396 4v258H0Z" fill="#736f5a" opacity=".45"/>
+
+  <g opacity=".7">
+    <path d="M0 570h1200" stroke="#b8a78e" stroke-width="2"/>
+    <path d="M72 620h1056M110 690h980M150 754h900" stroke="#8e806b" stroke-width="2" opacity=".45"/>
+    <path d="M174 574v270M348 574v270M522 574v270M696 574v270M870 574v270M1044 574v270" stroke="#8d7d66" stroke-width="2" opacity=".35"/>
+  </g>
+
+  <g>
+    <path d="M496 702h222l-20-34H516Z" fill="#6f685b"/>
+    <rect x="512" y="668" width="190" height="34" fill="#80786a"/>
+    <rect x="536" y="644" width="142" height="24" fill="#918979"/>
+    <rect x="552" y="250" width="110" height="394" fill="url(#stone)"/>
+    <path d="M552 250h110l-12-26H564Z" fill="#b5ad9d"/>
+    <path d="M574 224h66l-12-20h-42Z" fill="#c0b7a5"/>
+    <path d="M584 190h46l-8-72h-30Z" fill="url(#stoneDark)"/>
+    <path d="M586 118l21-46 21 46Z" fill="#9f9787"/>
+    <path d="M607 48l5 16 17 2-13 11 4 17-13-9-13 9 4-17-13-11 17-2Z" fill="#b76b4e"/>
+    <g fill="#5f594e">
+      <path d="M574 336h66v10h-66Z"/>
+      <path d="M574 374h66v8h-66Z"/>
+      <path d="M574 410h66v8h-66Z"/>
+    </g>
+    <g fill="#706858" opacity=".72">
+      <path d="M588 460c12-18 26-18 38 0v58h-38Z"/>
+      <path d="M590 452c6-8 12-12 17-18 5 6 11 10 17 18Z"/>
+      <path d="M566 518h82v16h-82ZM578 534h58v10h-58Z"/>
+    </g>
+    <g stroke="#514b41" stroke-width="3" opacity=".38">
+      <path d="M560 272v360M580 268v366M650 270v364M642 266v368"/>
+    </g>
+  </g>
+
+  <g stroke="#8e7d67" stroke-width="6" fill="none">
+    <path d="M790 694V378c0-72 58-130 130-130s130 58 130 130v316"/>
+    <path d="M818 694V384c0-56 46-102 102-102s102 46 102 102v310" stroke="#aa9578"/>
+  </g>
+  <g fill="#f0dfca" opacity=".7">
+    <circle cx="920" cy="322" r="12"/>
+    <circle cx="866" cy="366" r="12"/>
+    <circle cx="974" cy="366" r="12"/>
+    <circle cx="866" cy="432" r="12"/>
+    <circle cx="974" cy="432" r="12"/>
+  </g>
+
+  <g>
+    <path d="M300 708c-6-124 16-210 66-284" stroke="#5f6a55" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <circle cx="332" cy="440" r="72" fill="#53644f"/>
+    <circle cx="398" cy="400" r="56" fill="#607257"/>
+    <circle cx="274" cy="406" r="52" fill="#607257"/>
+    <circle cx="422" cy="452" r="46" fill="#4c604a"/>
+    <circle cx="302" cy="492" r="46" fill="#4c604a"/>
+  </g>
+
+  <g fill="#4c4b40" opacity=".65">
+    <path d="M1060 700c-6-50 4-86 22-114l5 3c-14 34-20 68-16 108Z"/>
+    <path d="M1092 708c0-42 12-74 32-94l5 3c-16 28-24 56-24 90Z"/>
+  </g>
+  <g fill="#f3e6d1" opacity=".45">
+    <ellipse cx="210" cy="176" rx="88" ry="24"/>
+    <ellipse cx="282" cy="162" rx="48" ry="18"/>
+  </g>
+  <g stroke="#5b574a" stroke-width="3" fill="none" opacity=".6">
+    <path d="M762 170q18-16 36 0q18-16 36 0"/>
+    <path d="M828 140q12-10 24 0q12-10 24 0"/>
+  </g>
+  <rect width="1200" height="900" fill="#7c5c42" opacity=".035"/>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Иллюстрация: пиццерия Камин">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8d4b8"/>
+      <stop offset=".55" stop-color="#c89b70"/>
+      <stop offset="1" stop-color="#9c6644"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a36d47"/>
+      <stop offset="1" stop-color="#73492f"/>
+    </linearGradient>
+    <linearGradient id="oven" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b66d4b"/>
+      <stop offset="1" stop-color="#7b412e"/>
+    </linearGradient>
+    <radialGradient id="fire" cx=".5" cy=".7" r=".6">
+      <stop offset="0" stop-color="#ffe6a2"/>
+      <stop offset=".45" stop-color="#f5b64f"/>
+      <stop offset="1" stop-color="#d35c28"/>
+    </radialGradient>
+    <radialGradient id="pizza" cx=".5" cy=".45" r=".55">
+      <stop offset="0" stop-color="#f4d590"/>
+      <stop offset=".7" stop-color="#e8b95e"/>
+      <stop offset="1" stop-color="#c8893e"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <ellipse cx="878" cy="360" rx="230" ry="260" fill="#7f452d" opacity=".25" filter="url(#soft)"/>
+  <g>
+    <path d="M0 592h1200v308H0Z" fill="url(#table)"/>
+    <g stroke="#5b3725" stroke-width="3" opacity=".25">
+      <path d="M0 646h1200M0 720h1200M0 804h1200"/>
+      <path d="M180 592v308M420 592v308M660 592v308M900 592v308M1140 592v308"/>
+    </g>
+  </g>
+
+  <g>
+    <path d="M160 620V288c0-86 70-156 156-156h190c86 0 156 70 156 156v332Z" fill="url(#oven)"/>
+    <path d="M208 620V300c0-64 52-116 116-116h174c64 0 116 52 116 116v320Z" fill="#8f4c35"/>
+    <path d="M264 620V330c0-50 40-90 90-90h116c50 0 90 40 90 90v290Z" fill="#402b24"/>
+    <path d="M286 620V348c0-38 30-68 68-68h102c38 0 68 30 68 68v272Z" fill="url(#fire)" opacity=".92"/>
+    <path d="M420 616c-36-84-64-132-92-160 10 58 18 108 10 160Z" fill="#ffd27a" opacity=".6"/>
+    <path d="M344 620c-18-62-34-96-58-120 12 40 22 78 20 120Z" fill="#ffe2a4" opacity=".44"/>
+    <g fill="#d9a064" opacity=".65">
+      <circle cx="300" cy="410" r="4"/>
+      <circle cx="540" cy="450" r="3"/>
+      <circle cx="500" cy="350" r="3"/>
+    </g>
+    <path d="M160 620h502v32H160Z" fill="#6d3d2a"/>
+    <path d="M142 652h538v20H142Z" fill="#834b33"/>
+    <g fill="#d2b18c" opacity=".7">
+      <rect x="182" y="320" width="34" height="18" rx="2"/>
+      <rect x="182" y="366" width="34" height="18" rx="2"/>
+      <rect x="612" y="320" width="34" height="18" rx="2"/>
+    </g>
+  </g>
+
+  <g>
+    <ellipse cx="862" cy="632" rx="238" ry="94" fill="#5b3725" opacity=".32"/>
+    <ellipse cx="862" cy="618" rx="238" ry="94" fill="#e4c69c"/>
+    <ellipse cx="862" cy="618" rx="206" ry="78" fill="#caa06e"/>
+    <circle cx="862" cy="610" r="154" fill="url(#pizza)"/>
+    <circle cx="862" cy="610" r="134" fill="#e6bd72"/>
+    <g fill="#b84e34">
+      <circle cx="802" cy="562" r="18"/>
+      <circle cx="900" cy="548" r="16"/>
+      <circle cx="936" cy="624" r="18"/>
+      <circle cx="806" cy="656" r="16"/>
+      <circle cx="868" cy="690" r="14"/>
+      <circle cx="760" cy="614" r="14"/>
+    </g>
+    <g fill="#8b9b59">
+      <path d="M842 526c12-8 24-6 32 4-12 6-24 4-32-4Z"/>
+      <path d="M930 576c10-4 20 0 24 10-10 2-18-2-24-10Z"/>
+      <path d="M790 600c-8 8-18 10-28 4 8-8 18-10 28-4Z"/>
+      <path d="M882 658c10 4 16 14 14 24-10-4-16-12-14-24Z"/>
+    </g>
+    <g fill="#f2dca9" opacity=".75">
+      <circle cx="852" cy="592" r="8"/>
+      <circle cx="906" cy="606" r="6"/>
+      <circle cx="830" cy="638" r="7"/>
+    </g>
+  </g>
+
+  <g>
+    <path d="M1040 650c-34-72-8-132 36-160 42 30 62 90 30 160Z" fill="#7f3f2d"/>
+    <path d="M1108 638c-18-52-6-94 24-114 26 22 34 66 14 114Z" fill="#a95738"/>
+    <path d="M1000 676c-20-38-12-72 10-88 22 18 28 50 12 88Z" fill="#a95738"/>
+    <g fill="#8b9b59">
+      <path d="M1070 432c-6-38 8-66 34-78 8 32-6 60-34 78Z"/>
+      <path d="M1080 444c22-24 48-22 66 0-22 22-46 22-66 0Z"/>
+      <path d="M1062 446c-24-16-48-10-60 12 24 14 46 8 60-12Z"/>
+      <rect x="1068" y="440" width="6" height="82" fill="#5e6b46"/>
+    </g>
+  </g>
+
+  <g fill="#f8e7c9" opacity=".55">
+    <circle cx="118" cy="180" r="3"/>
+    <circle cx="1014" cy="164" r="4"/>
+    <circle cx="1100" cy="230" r="2.5"/>
+    <circle cx="760" cy="190" r="2.5"/>
+  </g>
+  <rect width="1200" height="900" fill="#8d4e2f" opacity=".035"/>
+</svg>

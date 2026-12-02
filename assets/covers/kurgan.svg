@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Иллюстрация: Курган Казачьей Славы над Доном">
+  <defs>
+    <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#74888f"/>
+      <stop offset=".38" stop-color="#c69987"/>
+      <stop offset=".68" stop-color="#e6b184"/>
+      <stop offset="1" stop-color="#f0cc9d"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b8f83"/>
+      <stop offset=".48" stop-color="#726f62"/>
+      <stop offset="1" stop-color="#514d43"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe4b1"/>
+      <stop offset=".55" stop-color="#f4c284"/>
+      <stop offset="1" stop-color="#dd9663"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sunset)"/>
+  <circle cx="798" cy="370" r="128" fill="url(#sun)" opacity=".86"/>
+  <circle cx="798" cy="370" r="188" fill="#f5c58f" opacity=".12" filter="url(#blur)"/>
+  <g fill="#6b7476" opacity=".55">
+    <path d="M0 430c150-40 278-18 420-46s286-20 430 10 246 20 350-2v182H0Z"/>
+  </g>
+  <g fill="#8b7c69" opacity=".6">
+    <path d="M0 496c134-14 268 12 402-4s268-46 402-26 242 40 396 6v146H0Z"/>
+  </g>
+  <g fill="#5c5549">
+    <path d="M0 620c130-26 222-4 338 14s202 20 330 4 248-48 532-6v268H0Z"/>
+  </g>
+  <path d="M0 742c144-24 246 0 378 8s240 10 370-4 276-32 452 2v152H0Z" fill="#4d4b41"/>
+  <path d="M0 720c140-18 250 4 376 10s244 0 364-12 264-12 460 14v70c-186-26-336-24-456-10s-242 16-368 10S142 774 0 792Z" fill="url(#water)"/>
+  <path d="M44 760c98-10 198 6 300 4s200-12 300-8 200 12 300 6" stroke="#d8b48b" stroke-width="3" fill="none" opacity=".5"/>
+  <path d="M90 800c100-8 196 6 296 2s196-10 296-6" stroke="#d8b48b" stroke-width="2" fill="none" opacity=".3"/>
+
+  <g>
+    <path d="M210 700c30-168 152-274 336-274s312 102 344 274Z" fill="#6d5d49"/>
+    <path d="M250 700c34-142 138-232 298-232s272 90 300 232Z" fill="#796850"/>
+    <path d="M408 700c0-128 60-210 140-252 84 42 146 124 146 252Z" fill="#8b785c"/>
+    <g stroke="#5e4e3c" stroke-width="2" opacity=".35">
+      <path d="M440 700c4-104 42-176 108-214M520 700c0-104 14-166 30-202M600 700c2-90 10-146 22-180M680 700c-2-82-8-130-18-164"/>
+    </g>
+  </g>
+
+  <g fill="#37342c">
+    <rect x="516" y="396" width="58" height="144" fill="#4b463a"/>
+    <path d="M510 396h70l-8-26h-54Z" fill="#615a49"/>
+    <path d="M528 370h38l-6-16h-26Z" fill="#6c6451"/>
+    <path d="M522 334c20-20 48-20 68 0l-8 18h-52Z" fill="#3f3a30"/>
+    <path d="M545 316v-24" stroke="#3f3a30" stroke-width="5"/>
+    <path d="M537 292h16l-4-14h-8Z" fill="#3f3a30"/>
+    <path d="M540 260c16 0 30 12 30 28h-60c0-16 14-28 30-28Z" fill="#3c3830"/>
+  </g>
+
+  <g fill="#302d27">
+    <path d="M572 360c10-16 32-24 56-18l28 8 22-14 12 14-18 12 14 10-10 12-24-8-30 4-22 14-18-2 12-18Z"/>
+    <path d="M634 342c10-18 30-28 50-22 16 4 22 18 14 30-10 14-30 18-48 12Z"/>
+    <path d="M678 330c12-6 24-2 28 8 2 8-4 16-14 18l-12-6Z" fill="#4a4338"/>
+    <path d="M618 368l-18 54M638 370l10 56M654 372l24 50" stroke="#302d27" stroke-width="9" stroke-linecap="round"/>
+    <path d="M696 342l4 74" stroke="#302d27" stroke-width="5"/>
+    <path d="M680 416h40l-8 10h-30Z"/>
+  </g>
+
+  <g stroke="#3f3b31" fill="none" stroke-width="4" opacity=".8">
+    <path d="M92 650c-10-78 4-130 30-170M132 660c-2-68 14-116 36-146M58 676c-4-52 4-90 18-118"/>
+    <path d="M1060 660c-4-82 10-134 36-172M1102 676c0-68 12-114 32-142M1020 690c-4-52 6-90 20-118"/>
+  </g>
+  <g fill="#a6815a" opacity=".8">
+    <ellipse cx="130" cy="486" rx="5" ry="22"/>
+    <ellipse cx="164" cy="518" rx="5" ry="22"/>
+    <ellipse cx="1108" cy="496" rx="5" ry="22"/>
+  </g>
+
+  <g stroke="#3e3930" stroke-width="3" fill="none" opacity=".8">
+    <path d="M320 228q24-22 48 0q24-22 48 0"/>
+    <path d="M402 186q16-14 32 0q16-14 32 0"/>
+    <path d="M882 216q18-16 36 0q18-16 36 0"/>
+  </g>
+  <rect width="1200" height="900" fill="#c18455" opacity=".04"/>
+</svg>
