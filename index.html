@@ -1,10 +1,18 @@
 <!doctype html>
+<!--
+  Туристическая карта Волгодонска. Production build.
+  Авторы: Ким Ванесса Александровна, Донцова Виктория Алексеевна.
+  © 2026. Все права принадлежат авторам.
+-->
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fdf3ea">
-  <meta name="description" content="Туристическая карта Волгодонска: 27 мест — собор, парки, набережная, музеи, памятники, ДК, театры, кинотеатры, кафе и рестораны. Пастельная иллюстрированная карта с поиском, фильтрами и экспортом в картинку.">
+  <meta name="integrity" content="sha256-523781785b9e7e862a4f79f685a1c177825528844e3bfc3266fc4ddd9a14c918">
+  <meta name="author" content="Ким Ванесса Александровна, Донцова Виктория Алексеевна">
+  <meta name="copyright" content="© 2026 Ким Ванесса Александровна, Донцова Виктория Алексеевна. Все права принадлежат авторам.">
+  <meta name="description" content="Туристическая карта Волгодонска: 87 мест — собор, парки, набережная, музеи, памятники, администрация, учебные заведения, отели, базы отдыха, кафе и рестораны, экстренные службы. Пастельная иллюстрированная карта с поиском, фильтрами, SOS-панелью и экспортом в картинку.">
   <title>Туристическая карта Волгодонска</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -12,6 +20,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div hidden data-authors="Ким Ванесса Александровна, Донцова Виктория Алексеевна" data-integrity="sha256-523781785b9e7e862a4f79f685a1c177825528844e3bfc3266fc4ddd9a14c918" data-copyright="© 2026. Все права принадлежат авторам."></div>
   <noscript><div class="noscript">Для интерактивной карты нужен JavaScript. Включите его в настройках браузера.</div></noscript>
 
   <!-- ============ SVG sprite: иконки и иллюстрации ============ -->
@@ -73,6 +82,16 @@
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><circle cx="8.4" cy="9.4" r="1.6"/><path d="m3.6 17 5-4.6 4 3.4 3-2.6 5 4.4"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.2.9-4.5 4.3 1.1 6.1L12 17l-5.5 2.9 1.1-6.1L3.1 9.5l6.2-.9L12 3Z"/></symbol>
+    <symbol id="i-hospital" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 7.5v9M7.5 12h9"/></symbol>
+    <symbol id="i-police" viewBox="0 0 24 24"><path d="M12 2.8 19 6v6c0 4.2-3 7.2-7 9.2-4-2-7-5-7-9.2V6l7-3.2Z"/><path d="m12 7.6 1.3 2.6 2.8.4-2 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2-2 2.8-.4L12 7.6Z"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M13.5 3c-.4 3.4-3.4 4.6-4.6 7.4-.7-1-1-2-1-3.1C5.8 9.7 4.5 12 4.5 14.6c0 3.4 3 6.4 7.5 6.4s7.5-2.8 7.5-6.6c0-4.7-3.4-7.6-6-11.4Z"/><path d="M12 13c-.2 1.6-2 2.2-2 4 0 1.2 1 2 2 2s2-.8 2-2c0-1.8-1.5-2.6-2-4Z"/></symbol>
+    <symbol id="i-hotel" viewBox="0 0 24 24"><path d="M3 19v-9h12a5 5 0 0 1 5 5v4M3 19h18M3 10V6M7 10V8h4v2"/><path d="M7 19v-3h10v3"/></symbol>
+    <symbol id="i-resort" viewBox="0 0 24 24"><path d="M3 20h18M5 20c0-4 3-7 7-7s7 3 7 7"/><path d="M12 13V8M9 8h6l-3-4-3 4Z"/><circle cx="18.5" cy="5" r="2"/><path d="M4.5 5.5h.01"/></symbol>
+    <symbol id="i-admin" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9h14v12M8 21v-5h8v5M9 12h1M14 12h1M9 15h1M14 15h1"/><path d="M12 3v6M12 3h6l-1.5 2L18 7h-6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.5h7l5 5V21H6V2.5Z"/><path d="M13 2.5v5h5M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="m2 8.5 10-5 10 5-10 5-10-5Z"/><path d="M6 10.5v5c0 2.2 2.7 4 6 4s6-1.8 6-4v-5M22 8.5v6"/></symbol>
+    <symbol id="i-sos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3.5h3l1.5 4-2 1.4a12.5 12.5 0 0 0 5.6 5.6l1.4-2 4 1.5v3c0 1.1-.9 2-2 2C11.4 19.5 4.5 12.6 4.5 5.5c0-1.1.9-2 2-2Z"/></symbol>
 
     <!-- hero vignettes: 120x120, pastel mini-scenes -->
     <symbol id="hero-sobor" viewBox="0 0 120 120">
@@ -439,6 +458,37 @@
       <g fill="#e9b48f"><circle cx="16" cy="104" r="3"/><circle cx="104" cy="100" r="2.4"/></g>
     </symbol>
 
+    <symbol id="hero-reactor" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#fbe6de"/>
+      <circle cx="96" cy="22" r="16" fill="#f8d3ad" opacity=".8"/>
+      <path d="M0 94h120v26H0Z" fill="#d9d3cc"/>
+      <path d="M0 104h120v16H0Z" fill="#c8c1b9"/>
+      <g fill="#e3d8cf" opacity=".9">
+        <rect x="6" y="62" width="8" height="32" rx="2"/>
+        <rect x="18" y="70" width="6" height="24" rx="2"/>
+        <rect x="96" y="58" width="8" height="36" rx="2"/>
+        <rect x="108" y="68" width="6" height="26" rx="2"/>
+        <path d="M6 62h8l-4-8Z"/>
+        <path d="M96 58h8l-4-8Z"/>
+      </g>
+      <g>
+        <rect x="34" y="72" width="52" height="10" rx="3" fill="#b9a99c"/>
+        <rect x="30" y="82" width="60" height="14" rx="4" fill="#cfbdb0"/>
+        <path d="M34 52c0-8 10-14 26-14s26 6 26 14v20H34Z" fill="#f3d8c6" stroke="#b98a74" stroke-width="2"/>
+        <path d="M30 52h60v8H30Z" fill="#e8c4b0" stroke="#b98a74" stroke-width="2"/>
+        <path d="M36 40h48M38 60h44" stroke="#c99a84" stroke-width="2"/>
+        <path d="M40 34c0-5 8-8 20-8s20 3 20 8" fill="none" stroke="#b98a74" stroke-width="2"/>
+        <circle cx="60" cy="46" r="5" fill="#f2b18f" stroke="#b98a74" stroke-width="1.6"/>
+      </g>
+      <g fill="none" stroke="#c98a74" stroke-width="1.8">
+        <ellipse cx="60" cy="24" rx="20" ry="7"/>
+        <ellipse cx="60" cy="24" rx="20" ry="7" transform="rotate(60 60 24)"/>
+        <ellipse cx="60" cy="24" rx="20" ry="7" transform="rotate(120 60 24)"/>
+      </g>
+      <circle cx="60" cy="24" r="3" fill="#d98a9e"/>
+      <g fill="#a8c98d"><circle cx="14" cy="90" r="7"/><circle cx="106" cy="92" r="6"/></g>
+    </symbol>
+
     <symbol id="hero-ginza" viewBox="0 0 120 120">
       <rect width="120" height="120" fill="#fbeadf"/>
       <circle cx="26" cy="24" r="16" fill="#f8d3ad" opacity=".7"/>
@@ -803,14 +853,14 @@
     <div class="intro__panel">
       <p class="intro__eyebrow">Ростовская область · Россия</p>
       <h1 class="intro__title">Туристическая<br>карта Волгодонска</h1>
-      <p class="intro__lead">Пастельный город, 27 мест и маршруты по берегам Дона</p>
+      <p class="intro__lead">Пастельный город, 87 мест и десять маршрутов по берегам Дона</p>
       <div class="intro__progress" aria-hidden="true"><span></span></div>
       <p class="intro__status" id="introStatus">Рисуем город…</p>
     </div>
 
     <div class="intro__cta">
       <button class="intro__skip" id="introSkip" type="button">Войти на карту</button>
-      <p class="intro__facts"><span>27 мест</span><i></i><span>5 маршрутов</span><i></i><span>пастельная карта</span></p>
+      <p class="intro__facts"><span>87 мест</span><i></i><span>10 маршрутов</span><i></i><span>SOS-панель</span></p>
     </div>
   </section>
 
@@ -856,7 +906,7 @@
       </div>
     </header>
 
-    <div class="filterbar" role="group" aria-label="Фильтры по категориям">
+    <div class="filterbar" role="group" aria-label="Фильтры по группам мест">
       <div class="filters" id="filters"></div>
       <button class="filters__more" type="button" id="filtersMore" aria-label="Показать ещё категории" hidden>
         <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
@@ -867,12 +917,16 @@
       </button>
     </div>
 
+    <div class="subfilterbar" id="subfilterbar" hidden>
+      <div class="subfilters" id="subfilters"></div>
+    </div>
+
     <main class="stage">
       <aside class="panel" id="panel" aria-label="Список мест">
         <div class="panel__head">
           <div class="panel__title-wrap">
             <h2 id="panelTitle">Все места</h2>
-            <span class="panel__count" id="panelCount">27</span>
+            <span class="panel__count" id="panelCount">87</span>
           </div>
           <button class="panel__close" type="button" id="panelClose" aria-label="Скрыть список">
             <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
@@ -880,7 +934,7 @@
         </div>
         <div class="panel__list" id="placeList" tabindex="0"></div>
         <div class="panel__foot">
-          <span>Данные: © OpenStreetMap</span>
+          <span>© 2026 Ким В. А., Донцова В. А. · OSM</span>
           <button type="button" class="link-btn" data-open-about>О проекте</button>
         </div>
       </aside>
@@ -907,8 +961,38 @@
 
         <div class="map-legend" id="mapLegend">
           <span class="map-legend__dot"></span>
-          <span id="legendText">27 мест на карте</span>
+          <span id="legendText">87 мест на карте</span>
         </div>
+
+        <button class="sos-fab" id="sosButton" type="button" aria-label="Экстренные службы" aria-expanded="false" aria-controls="sosPanel">
+          <span class="sos-fab__ring" aria-hidden="true"></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-sos"></use></svg>
+          <span class="sos-fab__label">SOS</span>
+        </button>
+
+        <aside class="sos-panel" id="sosPanel" hidden aria-label="Экстренные службы">
+          <div class="sos-panel__head">
+            <div>
+              <p class="eyebrow">Экстренные службы</p>
+              <h2>Если нужна помощь</h2>
+            </div>
+            <button class="round-btn" type="button" id="sosClose" aria-label="Закрыть панель SOS">
+              <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+            </button>
+          </div>
+          <div class="sos-numbers">
+            <a class="sos-number sos-number--main" href="tel:112">
+              <strong>112</strong>
+              <span>единый номер</span>
+            </a>
+            <a class="sos-number" href="tel:101"><strong>101</strong><span>пожарные</span></a>
+            <a class="sos-number" href="tel:102"><strong>102</strong><span>полиция</span></a>
+            <a class="sos-number" href="tel:103"><strong>103</strong><span>скорая</span></a>
+          </div>
+          <div class="sos-tabs" id="sosTabs" role="group" aria-label="Тип экстренной службы"></div>
+          <div class="sos-list" id="sosList"></div>
+          <p class="sos-note">Карта показывает службы города, но не заменяет звонок диспетчеру. При угрозе жизни звоните 112.</p>
+        </aside>
 
         <div class="route-banner" id="routeBanner" hidden></div>
 
@@ -929,7 +1013,7 @@
         <div>
           <p class="eyebrow">Подборки</p>
           <h2 id="routesTitle">Маршруты по городу</h2>
-          <p class="modal__lead">Пять способов посмотреть Волгодонск: старый город, Новый город, литературные адреса, вкусы и большой круг по следам Волго-Дона.</p>
+          <p class="modal__lead">Десять маршрутов: старый город, Новый город, парки, закат на набережной, атомный след, семейная прогулка, вкусы и большой круг по следам Волго-Дона.</p>
         </div>
         <button class="round-btn" type="button" data-close-modal="routesModal" aria-label="Закрыть">
           <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
@@ -951,7 +1035,7 @@
         </button>
       </div>
       <div class="about">
-        <p>Это интерактивная туристическая карта Волгодонска: 27 мест и пять маршрутов. Карта нарисована по данным OpenStreetMap в пастельной палитре — с водой, парками, кварталами, мостами и дорогами города.</p>
+        <p>Это интерактивная туристическая карта Волгодонска: 87 мест и десять маршрутов. Карта нарисована по данным OpenStreetMap в пастельной палитре — с водой, парками, кварталами, мостами и дорогами города. Отдельная панель SOS показывает больницы, полицию и пожарные части.</p>
         <div class="about__grid">
           <div class="about__card">
             <span class="about__label">Основа</span>
@@ -959,9 +1043,9 @@
             <p>Геометрия улиц, кварталов, воды и парков. Данные — ODbL.</p>
           </div>
           <div class="about__card">
-            <span class="about__label">Фотографии</span>
-            <strong>Wikimedia Commons</strong>
-            <p>Авторы и лицензии указаны в карточках. Часть объектов нарисована специально для проекта.</p>
+            <span class="about__label">Иллюстрации</span>
+            <strong>Авторские рисунки</strong>
+            <p>Пастельные иллюстрации объектов и обложек созданы для проекта.</p>
           </div>
           <div class="about__card">
             <span class="about__label">Экспорт</span>
@@ -969,7 +1053,13 @@
             <p>Кнопка «Картинка» сохраняет открытую область карты в PNG — с подписями и легендой.</p>
           </div>
         </div>
-        <p class="about__note">Координаты и режим работы носят справочный характер: перед визитом сверьтесь с официальными источниками. Это независимый демонстрационный проект, не официальный сайт города.</p>
+        <div class="about__authors">
+          <span class="about__label">Авторы проекта</span>
+          <strong>Ким Ванесса Александровна</strong>
+          <strong>Донцова Виктория Алексеевна</strong>
+          <p>© 2026. Все права принадлежат авторам. Карта разработана и подготовлена авторами проекта.</p>
+        </div>
+        <p class="about__note">Координаты и режим работы носят справочный характер: перед визитом сверьтесь с официальными источниками. Карта разработана и подготовлена Ким Ванессой Александровной и Донцовой Викторией Алексеевной; все права принадлежат авторам.</p>
         <div class="about__actions">
           <button class="btn btn--primary" type="button" data-close-modal="aboutModal">Продолжить прогулку</button>
           <button class="btn btn--ghost" type="button" data-open-routes>Смотреть маршруты</button>
@@ -992,7 +1082,6 @@
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="assets/map/city-map.js"></script>
-  <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Иллюстрация: база отдыха у воды">
+  <defs>
+    <linearGradient id="rsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dff1ef"/>
+      <stop offset=".55" stop-color="#cfe9e6"/>
+      <stop offset="1" stop-color="#b7ded9"/>
+    </linearGradient>
+    <linearGradient id="rwater" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9fd0d6"/>
+      <stop offset="1" stop-color="#7fbcc4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#rsky)"/>
+  <circle cx="940" cy="180" r="92" fill="#f8dfa8"/>
+  <g stroke="#f6d79a" stroke-width="4" stroke-linecap="round" opacity=".7">
+    <path d="M940 60v-18M1040 180h18M840 180h-18M1004 116l13-13M876 244l-13 13M1004 244l13 13M876 116l-13-13"/>
+  </g>
+  <g fill="#f7f3e8" opacity=".85">
+    <ellipse cx="260" cy="160" rx="120" ry="28"/>
+    <ellipse cx="350" cy="146" rx="60" ry="20"/>
+  </g>
+
+  <path d="M0 560c220-40 420 20 620-6s360-36 580-4v350H0Z" fill="url(#rwater)"/>
+  <g stroke="#c4e6e3" stroke-width="6" stroke-linecap="round" opacity=".8">
+    <path d="M120 650c40-14 80-14 120 0s80 14 120 0"/>
+    <path d="M700 690c40-14 80-14 120 0s80 14 120 0"/>
+    <path d="M280 760c40-14 80-14 120 0s80 14 120 0"/>
+    <path d="M820 790c40-14 80-14 120 0s80 14 120 0"/>
+  </g>
+
+  <g>
+    <path d="M0 600c160-30 330 10 500-10s340-24 500 8 200 6 200 6v296H0Z" fill="#e4d6b6"/>
+    <path d="M0 640c180-18 340 8 520-8s330-16 500 10 180 6 180 6v252H0Z" fill="#d8c7a4"/>
+  </g>
+
+  <g transform="translate(160 330)">
+    <rect x="0" y="80" width="300" height="190" rx="12" fill="#f3e3c8" stroke="#c9a77f" stroke-width="4"/>
+    <path d="M-24 82 150 0l174 82Z" fill="#d9a06a" stroke="#b97d4e" stroke-width="4"/>
+    <rect x="40" y="140" width="70" height="60" rx="4" fill="#a8d0d4" stroke="#c9a77f" stroke-width="3"/>
+    <rect x="190" y="140" width="70" height="60" rx="4" fill="#a8d0d4" stroke="#c9a77f" stroke-width="3"/>
+    <rect x="122" y="170" width="56" height="100" rx="3" fill="#c98a5a"/>
+    <rect x="0" y="270" width="300" height="14" rx="5" fill="#c9a77f"/>
+    <path d="M150 80v-34" stroke="#b97d4e" stroke-width="6"/>
+    <circle cx="150" cy="40" r="8" fill="#d98a9e"/>
+  </g>
+
+  <g transform="translate(700 560)">
+    <path d="M0 60 70 0l70 60Z" fill="#e8b48e" stroke="#c98a6c" stroke-width="3"/>
+    <path d="M70 60V20" stroke="#b97d4e" stroke-width="4"/>
+    <path d="M140 70v100M0 70v100" stroke="#c98a6c" stroke-width="6"/>
+    <path d="M-30 180h200" stroke="#c98a6c" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(930 470)">
+    <path d="M0 40c40-60 120-60 160 0Z" fill="#f2a6a0" stroke="#d98a84" stroke-width="3"/>
+    <path d="M80 40v120" stroke="#b9a58c" stroke-width="6"/>
+    <rect x="30" y="170" width="100" height="14" rx="6" fill="#f9e6d2"/>
+    <path d="M30 170l-20 40M130 170l20 40" stroke="#b9a58c" stroke-width="5"/>
+  </g>
+
+  <g fill="#a8c98d" stroke="#8fb87a" stroke-width="2">
+    <circle cx="1080" cy="520" r="52"/><circle cx="1140" cy="560" r="34"/>
+    <circle cx="80" cy="600" r="48"/>
+  </g>
+  <g fill="#b98a75">
+    <rect x="1076" y="560" width="10" height="56" rx="4"/>
+    <rect x="76" y="636" width="10" height="46" rx="4"/>
+  </g>
+</svg>

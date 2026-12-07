@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Иллюстрация: городская больница">
+  <defs>
+    <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe8e4"/>
+      <stop offset=".6" stop-color="#f9d9d2"/>
+      <stop offset="1" stop-color="#f3c6bd"/>
+    </linearGradient>
+    <linearGradient id="hwall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6ef"/>
+      <stop offset="1" stop-color="#f3d8cb"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#hsky)"/>
+  <circle cx="960" cy="180" r="86" fill="#fbe0b3"/>
+  <circle cx="960" cy="180" r="130" fill="none" stroke="#f6cfa0" stroke-width="2" opacity=".45"/>
+  <g fill="#fdf1e9" opacity=".9">
+    <ellipse cx="230" cy="170" rx="120" ry="30"/>
+    <ellipse cx="320" cy="152" rx="66" ry="22"/>
+  </g>
+  <path d="M0 660c160-30 320-10 470-26s300-30 430-10 200 16 300 6v270H0Z" fill="#d8d3b9"/>
+  <path d="M0 720c180-20 330-4 500-18s300-16 430-4 180 10 270 4v198H0Z" fill="#c8c4a7"/>
+
+  <g>
+    <rect x="250" y="300" width="700" height="380" rx="18" fill="url(#hwall)"/>
+    <path d="M250 300h700v46H250Z" fill="#f7cfc2"/>
+    <path d="M250 346h700v8H250Z" fill="#e9b4a5"/>
+    <g fill="#f9e2d7">
+      <rect x="290" y="380" width="120" height="80" rx="8"/>
+      <rect x="440" y="380" width="120" height="80" rx="8"/>
+      <rect x="640" y="380" width="120" height="80" rx="8"/>
+      <rect x="790" y="380" width="120" height="80" rx="8"/>
+      <rect x="290" y="500" width="120" height="80" rx="8"/>
+      <rect x="440" y="500" width="120" height="80" rx="8"/>
+      <rect x="790" y="500" width="120" height="80" rx="8"/>
+    </g>
+    <g stroke="#e6bcae" stroke-width="3">
+      <path d="M290 420h120M290 540h120M440 420h120M440 540h120M640 420h120M790 420h120M790 540h120"/>
+      <path d="M350 380v80M500 380v80M700 380v80M850 380v80M350 500v80M500 500v80M850 500v80"/>
+    </g>
+    <rect x="560" y="470" width="80" height="210" rx="8" fill="#eab9ab"/>
+    <rect x="574" y="492" width="52" height="170" rx="6" fill="#fdf1e9"/>
+    <circle cx="616" cy="575" r="5" fill="#c98a7b"/>
+    <rect x="596" y="340" width="8" height="52" fill="#d98a7e"/>
+    <rect x="576" y="352" width="48" height="12" rx="4" fill="#d98a7e"/>
+    <rect x="576" y="376" width="48" height="12" rx="4" fill="#d98a7e"/>
+    <rect x="250" y="680" width="700" height="20" rx="6" fill="#e3b6a8"/>
+    <g fill="#fbe6dc" stroke="#d9a495" stroke-width="2">
+      <rect x="510" y="270" width="180" height="34" rx="10"/>
+    </g>
+    <path d="M572 277h12v20h-12zM566 283h24v8h-24z" fill="#d96b6b"/>
+    <path d="M596 286h70" stroke="#c98a7b" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  </g>
+
+  <g transform="translate(820 590)">
+    <rect x="0" y="0" width="210" height="90" rx="18" fill="#fdf6ee" stroke="#d9a495" stroke-width="3"/>
+    <rect x="16" y="-26" width="70" height="34" rx="8" fill="#f7d6ca" stroke="#d9a495" stroke-width="2"/>
+    <rect x="98" y="-26" width="70" height="34" rx="8" fill="#f7d6ca" stroke="#d9a495" stroke-width="2"/>
+    <circle cx="46" cy="96" r="18" fill="#c9b8ae"/>
+    <circle cx="170" cy="96" r="18" fill="#c9b8ae"/>
+    <path d="M96 4h20v20H96zM90 10h32v8H90z" fill="#d96b6b"/>
+    <rect x="150" y="18" width="44" height="54" rx="4" fill="#f7d6ca"/>
+    <path d="M0 58h210" stroke="#e3b6a8" stroke-width="2"/>
+  </g>
+
+  <g fill="#aecf95" stroke="#93b57c" stroke-width="2">
+    <circle cx="150" cy="610" r="62"/><circle cx="210" cy="650" r="44"/>
+    <circle cx="1060" cy="640" r="58"/><circle cx="1110" cy="680" r="40"/>
+  </g>
+  <g fill="#b98a75">
+    <rect x="146" y="660" width="10" height="70" rx="4"/>
+    <rect x="1056" y="690" width="10" height="60" rx="4"/>
+  </g>
+  <g fill="#f3c4b6">
+    <circle cx="380" cy="740" r="6"/><circle cx="960" cy="760" r="5"/><circle cx="700" cy="780" r="4"/>
+  </g>
+</svg>
