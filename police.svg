@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Иллюстрация: здание полиции">
+  <defs>
+    <linearGradient id="psky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8eef7"/>
+      <stop offset=".6" stop-color="#dde5f2"/>
+      <stop offset="1" stop-color="#cdd8e9"/>
+    </linearGradient>
+    <linearGradient id="pwall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf8f1"/>
+      <stop offset="1" stop-color="#e7dfd3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#psky)"/>
+  <circle cx="980" cy="180" r="92" fill="#f6dfc0" opacity=".85"/>
+  <g fill="#f6f1ea" opacity=".85">
+    <ellipse cx="240" cy="170" rx="120" ry="28"/>
+    <ellipse cx="330" cy="154" rx="62" ry="20"/>
+  </g>
+  <path d="M0 650c160-26 320-8 470-22s300-24 430-8 200 14 300 4v276H0Z" fill="#c9d3c2"/>
+  <path d="M0 716c180-18 330-2 500-14s300-12 430-2 180 8 270 2v198H0Z" fill="#b9c7b2"/>
+
+  <g>
+    <rect x="300" y="300" width="600" height="360" rx="14" fill="url(#pwall)"/>
+    <path d="M280 300h640l-24-30H304Z" fill="#e8e1d5"/>
+    <rect x="300" y="330" width="600" height="16" fill="#d8cfc1"/>
+    <g fill="#efe7db" stroke="#d5cabb" stroke-width="2">
+      <rect x="340" y="380" width="70" height="240" rx="4"/>
+      <rect x="450" y="380" width="70" height="240" rx="4"/>
+      <rect x="680" y="380" width="70" height="240" rx="4"/>
+      <rect x="790" y="380" width="70" height="240" rx="4"/>
+    </g>
+    <rect x="560" y="400" width="80" height="260" rx="6" fill="#d8cfc1"/>
+    <rect x="574" y="420" width="52" height="220" rx="4" fill="#f3eee6"/>
+    <g fill="#dfe6ef">
+      <rect x="370" y="420" width="42" height="60" rx="3"/>
+      <rect x="480" y="420" width="42" height="60" rx="3"/>
+      <rect x="710" y="420" width="42" height="60" rx="3"/>
+      <rect x="820" y="420" width="42" height="60" rx="3"/>
+    </g>
+    <g>
+      <path d="M600 336c-30 0-52 22-52 50 0 34 34 58 52 76 18-18 52-42 52-76 0-28-22-50-52-50Z" fill="#7f9bc9" stroke="#f7f3ec" stroke-width="4"/>
+      <path d="m600 366 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2 5-10Z" fill="#f7f3ec"/>
+    </g>
+    <rect x="300" y="660" width="600" height="18" rx="6" fill="#cfc5b6"/>
+  </g>
+
+  <g transform="translate(760 588)">
+    <rect x="0" y="0" width="230" height="86" rx="16" fill="#f4f6fa" stroke="#9fb2cd" stroke-width="3"/>
+    <path d="M20-24h70l18 24H20Z" fill="#dfe6ef" stroke="#9fb2cd" stroke-width="2"/>
+    <path d="M116-24h70l18 24h-88Z" fill="#dfe6ef" stroke="#9fb2cd" stroke-width="2"/>
+    <circle cx="50" cy="92" r="18" fill="#8e9aa8"/>
+    <circle cx="180" cy="92" r="18" fill="#8e9aa8"/>
+    <rect x="80" y="22" width="70" height="20" rx="4" fill="#7f9bc9"/>
+    <rect x="88" y="26" width="16" height="12" rx="2" fill="#dce6f2"/>
+    <rect x="110" y="26" width="16" height="12" rx="2" fill="#dce6f2"/>
+    <rect x="132" y="26" width="12" height="12" rx="2" fill="#dce6f2"/>
+    <circle cx="108" cy="12" r="6" fill="#6d86b8"/>
+    <circle cx="142" cy="12" r="6" fill="#6d86b8"/>
+  </g>
+
+  <g fill="#b7d29d" stroke="#93b57c" stroke-width="2">
+    <circle cx="170" cy="620" r="58"/><circle cx="236" cy="660" r="42"/>
+    <circle cx="1040" cy="630" r="52"/><circle cx="1084" cy="668" r="36"/>
+  </g>
+  <g fill="#b98a75">
+    <rect x="166" y="666" width="10" height="66" rx="4"/>
+    <rect x="1036" y="678" width="10" height="56" rx="4"/>
+  </g>
+</svg>

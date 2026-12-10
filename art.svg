@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Иллюстрация: галерея современного искусства">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ead9c5"/>
+      <stop offset=".6" stop-color="#d6bbae"/>
+      <stop offset="1" stop-color="#b78f83"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b78a72"/>
+      <stop offset="1" stop-color="#8d6553"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff5df" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff5df" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="36"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <path d="M0 0h1200v620H0Z" fill="#e8d6c2"/>
+  <path d="M0 620h1200v280H0Z" fill="url(#floor)"/>
+  <path d="M0 620h1200v8H0Z" fill="#7e5948" opacity=".5"/>
+  <g stroke="#c4a994" stroke-width="2" opacity=".4">
+    <path d="M0 700h1200M0 790h1200M80 620l-40 280M280 620l40 280M520 620l20 280M760 620l-20 280M1000 620l-20 280"/>
+  </g>
+  <polygon points="0,0 520,0 290,620 0,620" fill="url(#light)"/>
+  <ellipse cx="190" cy="220" rx="280" ry="220" fill="#f4e4cc" opacity=".45" filter="url(#blur)"/>
+
+  <g>
+    <path d="M760 620V300c0-90 72-164 162-164s162 74 162 164v320Z" fill="#7d4f3e"/>
+    <path d="M792 620V304c0-72 58-130 130-130s130 58 130 130v316Z" fill="#c7a68e"/>
+    <path d="M792 620V304c0-72 58-130 130-130s130 58 130 130v316" fill="none" stroke="#f0ddc4" stroke-width="14"/>
+    <path d="M810 620V312c0-62 50-112 112-112s112 50 112 112v308Z" fill="#6f8a7f"/>
+    <path d="M810 620V312c0-62 50-112 112-112s112 50 112 112v308" fill="none" stroke="#8fa69b" stroke-width="5" opacity=".7"/>
+    <path d="M810 520c52-38 112-38 168 0s112 38 156 0v100H810Z" fill="#58746b" opacity=".55"/>
+  </g>
+
+  <g>
+    <rect x="90" y="174" width="270" height="210" rx="2" fill="#4b4038"/>
+    <rect x="108" y="192" width="234" height="174" fill="#f0e5d0"/>
+    <path d="M108 318l68-74 56 46 40-52 70 80v48H108Z" fill="#b76549"/>
+    <circle cx="272" cy="246" r="28" fill="#d9ad63"/>
+  </g>
+  <g>
+    <rect x="406" y="142" width="238" height="290" rx="2" fill="#5b4b40"/>
+    <rect x="423" y="159" width="204" height="256" fill="#c9d1bd"/>
+    <path d="M423 354c36-80 64-114 104-108s52 72 100 46v123H423Z" fill="#6e8a76"/>
+    <path d="M423 382c42-44 92-52 130-18s74 36 74 36v15H423Z" fill="#496954"/>
+    <circle cx="520" cy="228" r="42" fill="#e9d7ad"/>
+  </g>
+  <g>
+    <rect x="690" y="240" width="50" height="380" fill="#ded0bb"/>
+    <rect x="672" y="602" width="86" height="18" fill="#bfae96"/>
+    <path d="M708 240c-30-18-46-48-44-86 32 0 56 16 64 48 8-32 30-52 58-56 4 38-12 68-48 94Z" fill="#7e8f71"/>
+    <path d="M708 240c-28 8-48 30-50 60 30 4 54-8 68-40" fill="#9aad88"/>
+  </g>
+
+  <g>
+    <rect x="920" y="468" width="152" height="78" fill="#f0e3cf"/>
+    <path d="M920 468l32-44h152l-32 44Z" fill="#d9c8b2"/>
+    <rect x="944" y="546" width="12" height="70" fill="#7a5b49"/>
+    <rect x="1036" y="546" width="12" height="70" fill="#7a5b49"/>
+    <path d="M900 616h190" stroke="#6d4d3d" stroke-width="8"/>
+    <path d="M1060 400c-18 0-32 14-32 32s14 32 32 32c-14 4-22 16-22 30 0 20 18 36 40 36v-130Z" fill="#efe1cb"/>
+  </g>
+
+  <g>
+    <path d="M0 726c68-4 112-30 170-24s92 30 150 24 106-28 170-22" stroke="#f3e6d1" stroke-width="3" fill="none" opacity=".3"/>
+    <circle cx="1120" cy="748" r="4" fill="#f9edd9"/>
+    <circle cx="1150" cy="748" r="2.5" fill="#f9edd9"/>
+  </g>
+  <rect width="1200" height="900" fill="#5f392a" opacity=".04"/>
+</svg>

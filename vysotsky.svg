@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Иллюстрация: фонтан Любовь с гитарой и фигурами">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7f9aad"/>
+      <stop offset=".48" stop-color="#c2c4b8"/>
+      <stop offset=".74" stop-color="#e6ca9c"/>
+      <stop offset="1" stop-color="#dfc397"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a6c2c1"/>
+      <stop offset="1" stop-color="#547d83"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1ede2"/>
+      <stop offset=".38" stop-color="#a4ada8"/>
+      <stop offset=".68" stop-color="#596763"/>
+      <stop offset="1" stop-color="#c4bfb2"/>
+    </linearGradient>
+    <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5e4b39"/>
+      <stop offset="1" stop-color="#342b22"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f2cd8b" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#d5a763" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <ellipse cx="610" cy="270" rx="290" ry="190" fill="url(#glow)" filter="url(#blur)"/>
+
+  <g fill="#54656e" opacity=".42">
+    <path d="M20 520V290h128v230ZM148 520V250h168v270ZM316 520V330h78v190ZM806 520V300h128v220ZM934 520V260h136v260ZM1070 520V320h110v200Z"/>
+  </g>
+  <g fill="#a6b4b3" opacity=".28">
+    <rect x="44" y="324" width="24" height="22"/>
+    <rect x="82" y="324" width="24" height="22"/>
+    <rect x="44" y="366" width="24" height="22"/>
+    <rect x="82" y="366" width="24" height="22"/>
+    <rect x="180" y="286" width="28" height="24"/>
+    <rect x="226" y="286" width="28" height="24"/>
+    <rect x="180" y="330" width="28" height="24"/>
+    <rect x="226" y="330" width="28" height="24"/>
+    <rect x="840" y="338" width="24" height="20"/>
+    <rect x="880" y="338" width="24" height="20"/>
+    <rect x="970" y="300" width="28" height="24"/>
+    <rect x="1016" y="300" width="28" height="24"/>
+  </g>
+
+  <path d="M0 620c180-36 300-4 458-22s284-34 424-14 216 36 318 20v296H0Z" fill="#778b6c" opacity=".65"/>
+  <path d="M0 706c174-20 296 2 444-10s282-22 410-4 228 24 346 8v200H0Z" fill="#5a7057" opacity=".68"/>
+
+  <g>
+    <ellipse cx="600" cy="716" rx="384" ry="74" fill="#405647" opacity=".4"/>
+    <ellipse cx="600" cy="700" rx="370" ry="62" fill="#d3c3a5"/>
+    <ellipse cx="600" cy="690" rx="334" ry="46" fill="url(#water)"/>
+    <ellipse cx="600" cy="682" rx="286" ry="32" fill="#a9c4c1" opacity=".68"/>
+    <g fill="none" stroke="#edf3e8" stroke-linecap="round" opacity=".8">
+      <path d="M292 654c-34-50-64-84-106-106M306 672c-58-24-98-32-146-26M382 680c-54-2-96 8-136 30" stroke-width="5"/>
+      <path d="M908 650c36-50 68-82 110-104M894 670c60-26 102-34 152-26M816 682c56-2 98 10 138 32" stroke-width="5"/>
+      <path d="M420 644c-24-44-46-70-76-88M780 642c24-42 48-66 80-82" stroke-width="3" opacity=".65"/>
+    </g>
+    <g fill="#eff5ea" opacity=".85">
+      <circle cx="214" cy="558" r="4"/>
+      <circle cx="260" cy="600" r="3"/>
+      <circle cx="962" cy="560" r="4"/>
+      <circle cx="918" cy="606" r="3"/>
+      <circle cx="986" cy="640" r="3"/>
+    </g>
+    <path d="M516 700h168l-14-18H530Z" fill="#7d7666"/>
+    <path d="M548 682h104v18H548Z" fill="#968d7b"/>
+  </g>
+
+  <g>
+    <circle cx="600" cy="448" r="246" fill="none" stroke="#4c5955" stroke-width="10" opacity=".45"/>
+    <circle cx="600" cy="448" r="240" fill="none" stroke="url(#steel)" stroke-width="30"/>
+    <circle cx="600" cy="448" r="256" fill="none" stroke="#4d5a57" stroke-width="4" opacity=".5"/>
+    <circle cx="600" cy="448" r="222" fill="none" stroke="#f0ece0" stroke-width="6" opacity=".45"/>
+    <path d="M360 448a240 240 0 0 1 480 0" fill="none" stroke="#f7f2e5" stroke-width="9" opacity=".4"/>
+    <circle cx="600" cy="448" r="17" fill="#5c6965"/>
+    <circle cx="600" cy="448" r="6" fill="#d5bd84"/>
+  </g>
+
+  <g>
+    <!-- скамья кольца -->
+    <path d="M486 244c26-14 54-14 80 0l-8 18c-20-10-44-10-64 0Z" fill="#4c4337"/>
+
+    <!-- парень с гитарой -->
+    <path d="M536 256c22-6 44-2 60 12l-12 18c-12-10-28-14-44-12Z" fill="url(#bronze)"/>
+    <circle cx="586" cy="232" r="22" fill="#3b3229"/>
+    <path d="M568 254c-14 10-20 28-16 48l24 4c-2-16 2-28 12-36Z" fill="url(#bronze)"/>
+    <path d="M590 252c18 12 28 30 26 52l-24 2c0-18-6-32-18-42Z" fill="#453a2e"/>
+    <path d="M566 300c-14 22-18 46-12 70l22-4c-6-22-2-42 10-58Z" fill="#3e3429"/>
+    <path d="M590 302c14 18 20 38 18 60l-22 2c2-20-4-38-16-52Z" fill="#3e3429"/>
+    <!-- гитара -->
+    <path d="M608 276c18-10 40-4 48 14 8 18 0 40-18 48-16 6-34-2-40-18l-26-10 8-18 27 10c2-12 6-20-1-26Z" fill="#c29458"/>
+    <path d="M626 286c12-4 24 2 28 14 4 12-2 24-14 28-12 4-24-2-28-14-4-12 2-24 14-28Z" fill="#e1bc7d"/>
+    <circle cx="642" cy="304" r="7" fill="#5b3f29"/>
+    <path d="M660 272l64-34 8 14-64 34Z" fill="#6b4a2e"/>
+    <path d="M716 242l18-8 6 12-18 8Z" fill="#4b3424"/>
+    <path d="M600 296l20 8" stroke="#f0d39d" stroke-width="2"/>
+
+    <!-- девушка в платье -->
+    <path d="M494 250c-16 4-26 18-24 34l18 4c0-10 6-18 14-22Z" fill="url(#bronze)"/>
+    <circle cx="500" cy="226" r="18" fill="#3a3128"/>
+    <path d="M488 244c-14 8-20 22-18 38l20 4c-2-12 2-22 10-28Z" fill="#4a3c2f"/>
+    <path d="M508 246c12 8 18 22 18 38l-22 4c0-14-4-24-12-30Z" fill="#7f4b3f"/>
+    <path d="M496 286c-18 32-26 62-22 92h58c2-30-6-62-22-92Z" fill="#7f4b3f"/>
+    <path d="M484 320c-14 16-20 38-18 60M512 320c14 16 20 38 18 60" stroke="#6b3c33" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <g fill="#4b564b" opacity=".55">
+    <path d="M142 662c-4-66 10-112 30-144M188 672c0-58 12-100 30-126M1058 668c-2-58 10-102 28-128" stroke="#4d5d4d" stroke-width="4" fill="none"/>
+  </g>
+  <g fill="#cfaf6e" opacity=".85">
+    <circle cx="166" cy="582" r="3"/>
+    <circle cx="206" cy="546" r="2.5"/>
+    <circle cx="1018" cy="570" r="3"/>
+    <circle cx="1068" cy="620" r="2.5"/>
+  </g>
+  <g stroke="#4b554f" stroke-width="3" fill="none" opacity=".55">
+    <path d="M338 170q20-18 40 0q20-18 40 0"/>
+    <path d="M400 134q12-10 24 0q12-10 24 0"/>
+  </g>
+  <rect width="1200" height="900" fill="#2f4350" opacity=".035"/>
+</svg>

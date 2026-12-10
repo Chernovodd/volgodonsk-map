@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Иллюстрация: казачий курень с подворьем">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8d4d2"/>
+      <stop offset=".56" stop-color="#eadbbd"/>
+      <stop offset="1" stop-color="#f4d0a0"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#87a9a8"/>
+      <stop offset="1" stop-color="#547b7b"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c79b5d"/>
+      <stop offset="1" stop-color="#a3753f"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f9dda4"/>
+      <stop offset="1" stop-color="#efbd74"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <circle cx="178" cy="164" r="84" fill="url(#sun)" opacity=".9"/>
+  <g fill="#f6e9d1" opacity=".75">
+    <ellipse cx="820" cy="140" rx="90" ry="26"/>
+    <ellipse cx="894" cy="126" rx="48" ry="20"/>
+    <ellipse cx="1010" cy="190" rx="70" ry="20"/>
+  </g>
+  <path d="M0 560c128-42 242-22 354-46s198-58 330-30 254 90 516 30v386H0Z" fill="#8b9b6a" opacity=".55"/>
+  <path d="M0 642c156-18 286-8 420-24s242-32 384-10 256 50 396 22v270H0Z" fill="#697e56" opacity=".7"/>
+
+  <g>
+    <rect x="286" y="374" width="566" height="280" fill="#e8d6b6"/>
+    <rect x="286" y="374" width="566" height="32" fill="#c7b18d"/>
+    <path d="M238 374l84-142h502l82 142Z" fill="url(#roof)"/>
+    <path d="M264 358l80-118h482l72 118Z" fill="#d5ad72"/>
+    <g stroke="#8f6535" stroke-width="4" opacity=".55">
+      <path d="M300 342l64-96M360 342l58-96M424 342l50-96M492 342l40-96M562 342l28-96M634 342l18-96M708 342l6-96"/>
+    </g>
+    <rect x="316" y="432" width="122" height="114" fill="#6e8a8b"/>
+    <rect x="314" y="430" width="126" height="118" fill="none" stroke="#f7eedf" stroke-width="10"/>
+    <path d="M316 546h122M377 430v116" stroke="#f7eedf" stroke-width="5"/>
+    <rect x="478" y="432" width="128" height="222" fill="#7e5e43"/>
+    <rect x="492" y="448" width="100" height="206" fill="#5e6f67"/>
+    <path d="M492 448h100v206H492Z" fill="none" stroke="#e4d4ba" stroke-width="7"/>
+    <rect x="662" y="432" width="128" height="114" fill="#6e8a8b"/>
+    <rect x="660" y="430" width="132" height="118" fill="none" stroke="#f7eedf" stroke-width="10"/>
+    <path d="M662 546h132M728 430v116" stroke="#f7eedf" stroke-width="5"/>
+    <g fill="#a77f52">
+      <rect x="286" y="650" width="566" height="18"/>
+      <rect x="304" y="668" width="16" height="44"/>
+      <rect x="390" y="668" width="16" height="44"/>
+      <rect x="476" y="668" width="16" height="44"/>
+      <rect x="562" y="668" width="16" height="44"/>
+      <rect x="648" y="668" width="16" height="44"/>
+      <rect x="734" y="668" width="16" height="44"/>
+      <rect x="820" y="668" width="16" height="44"/>
+    </g>
+    <rect x="270" y="710" width="600" height="14" fill="#8b7456"/>
+  </g>
+
+  <g>
+    <rect x="84" y="540" width="190" height="14" fill="#8b6844"/>
+    <rect x="94" y="554" width="10" height="160" fill="#725237"/>
+    <rect x="254" y="554" width="10" height="160" fill="#725237"/>
+    <rect x="112" y="568" width="10" height="146" fill="#9a7852"/>
+    <rect x="150" y="568" width="10" height="146" fill="#9a7852"/>
+    <rect x="188" y="568" width="10" height="146" fill="#9a7852"/>
+    <rect x="226" y="568" width="10" height="146" fill="#9a7852"/>
+    <rect x="84" y="610" width="190" height="8" fill="#a17d55"/>
+    <rect x="84" y="666" width="190" height="8" fill="#a17d55"/>
+  </g>
+
+  <g>
+    <path d="M910 714c-4-122 14-206 60-276" stroke="#5d7348" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <circle cx="976" cy="420" r="34" fill="#d4a63a"/>
+    <circle cx="976" cy="420" r="22" fill="#8d6831"/>
+    <g fill="#d4a63a">
+      <ellipse cx="976" cy="372" rx="13" ry="26"/>
+      <ellipse cx="976" cy="468" rx="13" ry="26"/>
+      <ellipse cx="928" cy="420" rx="26" ry="13"/>
+      <ellipse cx="1024" cy="420" rx="26" ry="13"/>
+      <ellipse cx="942" cy="386" rx="14" ry="24" transform="rotate(-45 942 386)"/>
+      <ellipse cx="1010" cy="386" rx="14" ry="24" transform="rotate(45 1010 386)"/>
+      <ellipse cx="942" cy="454" rx="14" ry="24" transform="rotate(45 942 454)"/>
+      <ellipse cx="1010" cy="454" rx="14" ry="24" transform="rotate(-45 1010 454)"/>
+    </g>
+    <path d="M948 490c-42 38-52 92-44 152M1002 490c30 38 36 88 30 142" stroke="#5d7348" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M916 558c-30-4-52 12-60 40 32 6 54-8 68-34" fill="#718852"/>
+    <path d="M1018 574c28-8 52 4 64 30-32 10-56 0-70-24" fill="#718852"/>
+  </g>
+
+  <g>
+    <path d="M0 820c150-20 280 10 420 4s280-28 420-16 250 38 360 26v66H0Z" fill="url(#water)"/>
+    <path d="M60 858c120-12 230 8 350 4s240-20 360-12 240 16 360 6" stroke="#d7e4d1" stroke-width="4" fill="none" opacity=".4"/>
+    <g stroke="#4f6642" stroke-width="4" fill="none" opacity=".7">
+      <path d="M108 786c-8-58 0-96 20-124M140 790c0-52 10-88 30-110M72 796c-4-42 4-72 18-94"/>
+    </g>
+  </g>
+
+  <g fill="#f8ecd5" opacity=".62">
+    <ellipse cx="640" cy="780" rx="110" ry="22"/>
+    <ellipse cx="700" cy="762" rx="52" ry="16"/>
+  </g>
+  <rect width="1200" height="900" fill="#9a6a34" opacity=".035"/>
+</svg>

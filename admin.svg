@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Иллюстрация: здание администрации">
+  <defs>
+    <linearGradient id="asky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe9df"/>
+      <stop offset=".6" stop-color="#f8dccb"/>
+      <stop offset="1" stop-color="#f2c9b4"/>
+    </linearGradient>
+    <linearGradient id="awall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf6ea"/>
+      <stop offset="1" stop-color="#ecd8bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#asky)"/>
+  <circle cx="970" cy="170" r="86" fill="#fbe0b3"/>
+  <g fill="#fdf2e7" opacity=".85">
+    <ellipse cx="240" cy="166" rx="120" ry="28"/>
+    <ellipse cx="330" cy="150" rx="60" ry="20"/>
+  </g>
+  <path d="M0 660c160-26 320-8 470-22s300-24 430-8 200 14 300 4v276H0Z" fill="#d4d6bc"/>
+  <path d="M0 720c180-18 330-2 500-14s300-12 430-2 180 8 270 2v198H0Z" fill="#c3c8ab"/>
+
+  <g>
+    <rect x="250" y="360" width="700" height="320" rx="6" fill="url(#awall)"/>
+    <path d="M220 360h760l-40-50H260Z" fill="#e9d2ba"/>
+    <path d="M250 310h700v18H250Z" fill="#dcc3a8"/>
+    <path d="M600 190v120M600 200h70l-14 20 14 20h-70" fill="none" stroke="#c9a77f" stroke-width="4"/>
+    <g fill="#f7e8d3" stroke="#dcc3a8" stroke-width="2">
+      <rect x="300" y="410" width="64" height="270"/>
+      <rect x="400" y="410" width="64" height="270"/>
+      <rect x="500" y="410" width="64" height="270"/>
+      <rect x="636" y="410" width="64" height="270"/>
+      <rect x="736" y="410" width="64" height="270"/>
+      <rect x="836" y="410" width="64" height="270"/>
+    </g>
+    <g fill="#e7cdb0">
+      <rect x="296" y="402" width="72" height="14" rx="4"/>
+      <rect x="396" y="402" width="72" height="14" rx="4"/>
+      <rect x="496" y="402" width="72" height="14" rx="4"/>
+      <rect x="632" y="402" width="72" height="14" rx="4"/>
+      <rect x="732" y="402" width="72" height="14" rx="4"/>
+      <rect x="832" y="402" width="72" height="14" rx="4"/>
+    </g>
+    <g fill="#d9b895" opacity=".8">
+      <rect x="340" y="440" width="4" height="220"/><rect x="440" y="440" width="4" height="220"/>
+      <rect x="540" y="440" width="4" height="220"/><rect x="676" y="440" width="4" height="220"/>
+      <rect x="776" y="440" width="4" height="220"/><rect x="876" y="440" width="4" height="220"/>
+    </g>
+    <rect x="560" y="540" width="80" height="140" rx="4" fill="#d8b998"/>
+    <rect x="572" y="556" width="56" height="124" rx="3" fill="#f7e8d3"/>
+    <rect x="250" y="680" width="700" height="20" rx="4" fill="#d8b998"/>
+    <g>
+      <rect x="660" y="214" width="56" height="10" rx="4" fill="#f4f1e9"/>
+      <rect x="660" y="224" width="56" height="10" rx="4" fill="#7f9bc9"/>
+      <rect x="660" y="234" width="56" height="10" rx="4" fill="#d96b6b"/>
+    </g>
+  </g>
+
+  <g fill="#b7d29d" stroke="#93b57c" stroke-width="2">
+    <circle cx="150" cy="610" r="62"/><circle cx="214" cy="656" r="42"/>
+    <circle cx="1058" cy="626" r="56"/><circle cx="1104" cy="670" r="36"/>
+  </g>
+  <g fill="#b98a75">
+    <rect x="146" y="660" width="10" height="72" rx="4"/>
+    <rect x="1054" y="674" width="10" height="60" rx="4"/>
+  </g>
+  <g fill="#e8bb9f">
+    <ellipse cx="600" cy="722" rx="120" ry="16" opacity=".55"/>
+  </g>
+</svg>

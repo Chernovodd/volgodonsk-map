@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Иллюстрация: учебное заведение">
+  <defs>
+    <linearGradient id="esky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eceefa"/>
+      <stop offset=".6" stop-color="#e2e4f5"/>
+      <stop offset="1" stop-color="#d4d7ed"/>
+    </linearGradient>
+    <linearGradient id="ewall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf8f1"/>
+      <stop offset="1" stop-color="#e9e2d6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#esky)"/>
+  <circle cx="960" cy="176" r="86" fill="#f8dfc0"/>
+  <g fill="#fbf7f0" opacity=".85">
+    <ellipse cx="240" cy="166" rx="118" ry="28"/>
+    <ellipse cx="330" cy="150" rx="60" ry="20"/>
+  </g>
+  <path d="M0 660c160-26 320-8 470-22s300-24 430-8 200 14 300 4v276H0Z" fill="#cbd5c4"/>
+  <path d="M0 720c180-18 330-2 500-14s300-12 430-2 180 8 270 2v198H0Z" fill="#bcc9b5"/>
+
+  <g>
+    <rect x="280" y="340" width="640" height="340" rx="10" fill="url(#ewall)"/>
+    <path d="M250 340h700l-30-40H280Z" fill="#ddd6c8"/>
+    <path d="M280 340h640v16H280Z" fill="#cec5b5"/>
+    <circle cx="600" cy="300" r="26" fill="#f7ead8" stroke="#c9a77f" stroke-width="3"/>
+    <path d="M600 288v14l9 6" stroke="#a98b68" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g fill="#eef0f8" stroke="#c9cddd" stroke-width="2">
+      <rect x="320" y="390" width="110" height="80" rx="4"/>
+      <rect x="470" y="390" width="110" height="80" rx="4"/>
+      <rect x="620" y="390" width="110" height="80" rx="4"/>
+      <rect x="770" y="390" width="110" height="80" rx="4"/>
+      <rect x="320" y="510" width="110" height="80" rx="4"/>
+      <rect x="470" y="510" width="110" height="80" rx="4"/>
+      <rect x="620" y="510" width="110" height="80" rx="4"/>
+      <rect x="770" y="510" width="110" height="80" rx="4"/>
+    </g>
+    <g stroke="#cdd3e5" stroke-width="3">
+      <path d="M375 390v80M525 390v80M675 390v80M825 390v80M375 510v80M525 510v80M675 510v80M825 510v80"/>
+    </g>
+    <rect x="560" y="530" width="80" height="150" rx="4" fill="#c9b7a4"/>
+    <rect x="574" y="548" width="52" height="132" rx="3" fill="#f1e9dc"/>
+    <rect x="280" y="680" width="640" height="18" rx="5" fill="#cfc2af"/>
+    <g>
+      <path d="m600 214 70-24 70 24-70 24-70-24Z" fill="#7f9bc9" opacity=".9"/>
+      <path d="M630 236v24c0 8 18 14 40 14s40-6 40-14v-24" fill="none" stroke="#7f9bc9" stroke-width="4"/>
+    </g>
+  </g>
+
+  <g fill="#b7d29d" stroke="#93b57c" stroke-width="2">
+    <circle cx="170" cy="616" r="60"/><circle cx="230" cy="660" r="40"/>
+    <circle cx="1040" cy="630" r="54"/><circle cx="1086" cy="670" r="34"/>
+  </g>
+  <g fill="#b98a75">
+    <rect x="166" y="664" width="10" height="68" rx="4"/>
+    <rect x="1036" y="674" width="10" height="58" rx="4"/>
+  </g>
+</svg>

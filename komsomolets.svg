@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Иллюстрация: кинотеатр Комсомолец">
+  <defs>
+    <linearGradient id="ksky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe4e6"/>
+      <stop offset=".55" stop-color="#fcd7cf"/>
+      <stop offset="1" stop-color="#f7c3bc"/>
+    </linearGradient>
+    <linearGradient id="kwall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe3da"/>
+      <stop offset="1" stop-color="#efbdb4"/>
+    </linearGradient>
+    <linearGradient id="kglow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9b8"/>
+      <stop offset="1" stop-color="#f6b98e"/>
+    </linearGradient>
+    <filter id="ksoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#ksky)"/>
+  <circle cx="930" cy="190" r="96" fill="#f8d9a8" opacity=".9"/>
+  <circle cx="930" cy="190" r="140" fill="none" stroke="#f3c99c" stroke-width="2" opacity=".5"/>
+  <g fill="#fbe9e6" opacity=".8">
+    <ellipse cx="250" cy="150" rx="120" ry="34"/>
+    <ellipse cx="330" cy="132" rx="64" ry="24"/>
+  </g>
+
+  <path d="M0 720c150-40 270-12 396-32s236-40 380-16 268 52 424 22v206H0Z" fill="#e8b7b0"/>
+  <path d="M0 800c180-24 320-6 470-18s268-26 400-10 220 24 330 10v118H0Z" fill="#d9a49f"/>
+
+  <g>
+    <rect x="196" y="286" width="808" height="440" rx="18" fill="url(#kwall)"/>
+    <rect x="196" y="286" width="808" height="86" rx="18" fill="#f6c9c1"/>
+    <path d="M196 372h808v26H196Z" fill="#e9a9a4"/>
+    <g fill="#f9d8d1">
+      <rect x="240" y="420" width="150" height="270" rx="10"/>
+      <rect x="812" y="420" width="150" height="270" rx="10"/>
+    </g>
+    <g stroke="#e8b0aa" stroke-width="4" opacity=".8">
+      <path d="M240 500h150M240 580h150M240 660h150"/>
+      <path d="M812 500h150M812 580h150M812 660h150"/>
+    </g>
+    <rect x="438" y="392" width="324" height="128" rx="12" fill="url(#kglow)"/>
+    <rect x="462" y="414" width="276" height="84" rx="8" fill="#fff3dd" opacity=".92"/>
+    <g fill="#e0877f" opacity=".92">
+      <rect x="486" y="440" width="52" height="32" rx="4"/>
+      <rect x="552" y="440" width="96" height="10" rx="5"/>
+      <rect x="552" y="462" width="66" height="8" rx="4"/>
+    </g>
+    <rect x="550" y="530" width="100" height="196" rx="8" fill="#e59f98"/>
+    <rect x="566" y="548" width="68" height="160" rx="6" fill="#fbe6dd"/>
+    <circle cx="616" cy="628" r="6" fill="#d98983"/>
+    <g fill="#f6d0c9">
+      <rect x="330" y="530" width="120" height="140" rx="8"/>
+      <rect x="750" y="530" width="120" height="140" rx="8"/>
+    </g>
+    <g stroke="#e5aaa3" stroke-width="3">
+      <path d="M330 585h120M330 640h120M750 585h120M750 640h120"/>
+    </g>
+    <rect x="180" y="712" width="840" height="24" rx="8" fill="#e2aaa3"/>
+  </g>
+
+  <g>
+    <rect x="78" y="248" width="74" height="468" rx="12" fill="#bfc9c4"/>
+    <rect x="96" y="268" width="38" height="60" rx="6" fill="#f9cfc4"/>
+    <circle cx="115" cy="240" r="34" fill="#fbe8dc" opacity=".9"/>
+    <circle cx="115" cy="240" r="52" fill="#fbe8dc" opacity=".35" filter="url(#ksoft)"/>
+    <rect x="1066" y="300" width="14" height="430" rx="6" fill="#bfc9c4"/>
+    <path d="M1040 316h66l-10 46h-46Z" fill="#f7c7bd"/>
+  </g>
+
+  <g>
+    <circle cx="944" cy="560" r="58" fill="#f7d0c7"/>
+    <circle cx="944" cy="560" r="24" fill="#e29a92"/>
+    <circle cx="944" cy="560" r="7" fill="#fbe8dc"/>
+    <g fill="#e29a92">
+      <circle cx="944" cy="492" r="9"/>
+      <circle cx="944" cy="628" r="9"/>
+      <circle cx="876" cy="560" r="9"/>
+      <circle cx="1012" cy="560" r="9"/>
+      <circle cx="896" cy="512" r="9"/>
+      <circle cx="992" cy="608" r="9"/>
+      <circle cx="992" cy="512" r="9"/>
+      <circle cx="896" cy="608" r="9"/>
+    </g>
+  </g>
+
+  <g fill="#f7ddd7" opacity=".9">
+    <circle cx="316" cy="240" r="7"/>
+    <circle cx="395" cy="278" r="4"/>
+    <circle cx="760" cy="222" r="5"/>
+    <circle cx="836" cy="264" r="4"/>
+  </g>
+</svg>
